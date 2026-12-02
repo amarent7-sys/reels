@@ -1,0 +1,83 @@
+{
+ "id": "ep8-pin-three",
+ "badge": "PROFILE",
+ "series": "8/10",
+ "beats": [
+  {
+   "t": "Stop burying your best reels. Pin three.",
+   "s": "compare",
+   "a": {
+    "bad": "Best reel buried",
+    "good": "Pinned on top"
+   }
+  },
+  {
+   "t": "New visitors see your top row first.",
+   "s": "grid",
+   "a": {
+    "mixed": false
+   }
+  },
+  {
+   "t": "Pin one that shows what you post.",
+   "s": "list",
+   "a": {
+    "items": [
+     "What you post"
+    ]
+   }
+  },
+  {
+   "t": "One that proves it works.",
+   "s": "list",
+   "a": {
+    "items": [
+     "What you post",
+     "Proof it works"
+    ]
+   }
+  },
+  {
+   "t": "And one that says why to follow.",
+   "s": "list",
+   "a": {
+    "items": [
+     "What you post",
+     "Proof it works",
+     "Why follow you"
+    ]
+   }
+  },
+  {
+   "t": "When a new reel wins, swap it in.",
+   "s": "chart",
+   "a": {
+    "sorted": true,
+    "crown": true
+   }
+  },
+  {
+   "t": "Takes ten seconds. Do it now.",
+   "s": "timer",
+   "a": {
+    "from": 10
+   }
+  },
+  {
+   "t": "Follow for Part 9: trial reels.",
+   "s": "follow",
+   "a": {
+    "sub": "PART 9 · TRIAL REELS"
+   }
+  },
+  {
+   "t": "Your best three. Pinned. Not buried.",
+   "s": "big",
+   "a": {
+    "l1": "PIN",
+    "l2": "YOUR BEST 3",
+    "c": "green"
+   }
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "id": "ep9-trial-reels",
+ "badge": "TRIAL REELS",
+ "series": "9/10",
+ "beats": [
+  {
+   "t": "Stop testing ideas on your followers. Trial them first.",
+   "s": "compare",
+   "a": {
+    "bad": "Test on followers",
+    "good": "Trial reel"
+   }
+  },
+  {
+   "t": "Trial reels go to non-followers first.",
+   "s": "big",
+   "a": {
+    "l1": "TRIAL",
+    "l2": "NON-FOLLOWERS FIRST",
+    "c": "pink"
+   }
+  },
+  {
+   "t": "They stay off your grid and your followers' feed.",
+   "s": "list",
+   "a": {
+    "items": [
+     "Not on your grid",
+     "Not in followers' feed"
+    ]
+   }
+  },
+  {
+   "t": "Flip the Trial switch before you share.",
+   "s": "field",
+   "a": {
+    "label": "BEFORE YOU SHARE",
+    "from": "",
+    "to": "Trial: ON",
+    "count": false
+   }
+  },
+  {
+   "t": "Check the numbers after a day.",
+   "s": "big",
+   "a": {
+    "l1": "24H",
+    "l2": "THEN CHECK INSIGHTS",
+    "c": "yel"
+   }
+  },
+  {
+   "t": "Did it work? Share it with your followers.",
+   "s": "compare",
+   "a": {
+    "bad": "Flopped: leave it",
+    "good": "Worked: share it"
+   }
+  },
+  {
+   "t": "Use it for your riskiest ideas.",
+   "s": "list",
+   "a": {
+    "items": [
+     "New format",
+     "New topic",
+     "New hook"
+    ]
+   }
+  },
+  {
+   "t": "Follow for Part 10: collabs.",
+   "s": "follow",
+   "a": {
+    "sub": "PART 10 · COLLABS"
+   }
+  },
+  {
+   "t": "Trial it first. Then share it.",
+   "s": "big",
+   "a": {
+    "l1": "TRIAL",
+    "l2": "THEN SHARE",
+    "c": "green"
+   }
+  }
+ ]
+}

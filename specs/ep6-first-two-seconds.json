@@ -1,0 +1,77 @@
+{
+ "id": "ep6-first-two-seconds",
+ "badge": "HOOKS",
+ "series": "6/10",
+ "beats": [
+  {
+   "t": "Two seconds. You waste them on hello.",
+   "s": "compare",
+   "a": {
+    "bad": "Hey guys, so…",
+    "good": "The claim first"
+   }
+  },
+  {
+   "t": "People decide in the first two seconds.",
+   "s": "timer",
+   "a": {
+    "from": 2
+   }
+  },
+  {
+   "t": "So say the claim first. Out loud.",
+   "s": "big",
+   "a": {
+    "l1": "SAY IT",
+    "l2": "IN SECOND ONE",
+    "c": "pink"
+   }
+  },
+  {
+   "t": "Put it on screen too. Most people watch muted.",
+   "s": "list",
+   "a": {
+    "items": [
+     "Spoken hook",
+     "On-screen hook"
+    ]
+   }
+  },
+  {
+   "t": "Six words or fewer on screen.",
+   "s": "big",
+   "a": {
+    "l1": "6",
+    "l2": "WORDS MAX ON SCREEN",
+    "c": "yel"
+   }
+  },
+  {
+   "t": "Cut every intro. No name, no logo.",
+   "s": "delete",
+   "a": {
+    "items": [
+     "Hi, I'm…",
+     "Logo intro",
+     "Welcome back"
+    ]
+   }
+  },
+  {
+   "t": "Follow for Part 7: the loop.",
+   "s": "follow",
+   "a": {
+    "sub": "PART 7 · THE LOOP"
+   }
+  },
+  {
+   "t": "Two seconds. Claim first. Never hello.",
+   "s": "big",
+   "a": {
+    "l1": "2 SEC",
+    "l2": "CLAIM FIRST",
+    "c": "green"
+   }
+  }
+ ]
+}

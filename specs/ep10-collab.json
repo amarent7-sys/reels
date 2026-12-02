@@ -1,0 +1,72 @@
+{
+ "id": "ep10-collab",
+ "badge": "COLLABS",
+ "series": "10/10",
+ "beats": [
+  {
+   "t": "Stop growing alone. Borrow an audience with one collab.",
+   "s": "compare",
+   "a": {
+    "bad": "Your audience",
+    "good": "Both audiences"
+   }
+  },
+  {
+   "t": "A collab post shows on both profiles.",
+   "s": "big",
+   "a": {
+    "l1": "2",
+    "l2": "PROFILES · 1 POST",
+    "c": "pink"
+   }
+  },
+  {
+   "t": "Pick someone your size, in your niche.",
+   "s": "list",
+   "a": {
+    "items": [
+     "Same niche",
+     "Similar size"
+    ]
+   }
+  },
+  {
+   "t": "Make one reel you both care about.",
+   "s": "big",
+   "a": {
+    "l1": "1",
+    "l2": "SHARED REEL",
+    "c": "yel"
+   }
+  },
+  {
+   "t": "Invite them as a collaborator before posting.",
+   "s": "field",
+   "a": {
+    "label": "COLLABORATORS",
+    "from": "",
+    "to": "@their_account",
+    "count": false
+   }
+  },
+  {
+   "t": "Both of you reply in the comments.",
+   "s": "comments",
+   "a": {}
+  },
+  {
+   "t": "Save this series. Run all ten parts.",
+   "s": "save",
+   "a": {}
+  },
+  {
+   "t": "Grow together. Not alone.",
+   "s": "big",
+   "a": {
+    "l1": "GROW",
+    "l2": "TOGETHER, NOT ALONE",
+    "c": "green"
+   }
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "ep7-loop-it",
+ "badge": "LOOPS",
+ "series": "7/10",
+ "beats": [
+  {
+   "t": "Stop ending reels with thanks for watching. Loop them.",
+   "s": "compare",
+   "a": {
+    "bad": "Thanks for watching",
+    "good": "Loop it"
+   }
+  },
+  {
+   "t": "Every rewatch adds to your views.",
+   "s": "big",
+   "a": {
+    "l1": "+1",
+    "l2": "VIEW EVERY REWATCH",
+    "c": "green"
+   }
+  },
+  {
+   "t": "So make the last line lead into the first.",
+   "s": "loop",
+   "a": {
+    "center": "LAST LINE",
+    "sub": "LEADS BACK TO LINE ONE"
+   }
+  },
+  {
+   "t": "End on a word from your hook.",
+   "s": "list",
+   "a": {
+    "items": [
+     "Hook: \"two seconds\"",
+     "Last line: \"two seconds\""
+    ]
+   }
+  },
+  {
+   "t": "Cut the outro speech.",
+   "s": "delete",
+   "a": {
+    "items": [
+     "Thanks for watching",
+     "Like and subscribe",
+     "See you next time"
+    ]
+   }
+  },
+  {
+   "t": "Keep it under thirty seconds.",
+   "s": "big",
+   "a": {
+    "l1": "<30s",
+    "l2": "SHORT LOOPS BETTER",
+    "c": "yel"
+   }
+  },
+  {
+   "t": "Follow for Part 8: pin three.",
+   "s": "follow",
+   "a": {
+    "sub": "PART 8 · PIN THREE"
+   }
+  },
+  {
+   "t": "Don't thank them. Loop them.",
+   "s": "big",
+   "a": {
+    "l1": "LOOP",
+    "l2": "DON'T SAY THANKS",
+    "c": "pink"
+   }
+  }
+ ]
+}
