@@ -1,0 +1,33 @@
+# Each entry: (scene_id, sentence). Scenes drive the visuals.
+V1 = [
+ ("hook",   "Elon Musk just made a claim that shook the tech world."),
+ ("quote",  "Welcome to the Singularity."),
+ ("tweet",  "On November twenty second, he posted: unequivocal super intelligence has arrived."),
+ ("what",   "But what exactly is the Singularity?"),
+ ("curve",  "Picture a curve. For thousands of years, progress crawled."),
+ ("curve",  "Then it started bending upward."),
+ ("define", "The Singularity is the moment A.I. becomes smarter than humans, and starts improving itself."),
+ ("loop",   "Each A.I. builds a better A.I., faster and faster, until we can no longer predict what comes next."),
+ ("history","Back in 1965, mathematician I. J. Good called it an intelligence explosion."),
+ ("history","Ray Kurzweil predicted it for 2045."),
+ ("now",    "Musk says it is already here."),
+ ("why",    "Why now? A.I. is cracking hard math problems, and writing code that once took teams years."),
+ ("catch",  "But here's the catch. Musk named no model, and gave no test."),
+ ("outro",  "So, is he right? In part two: the critics, and what this means for your job."),
+ ("sign",   "This is Ankit Jha. Stay tuned for more."),
+]
+V2 = [
+ ("hook",   "Has the Singularity really arrived?"),
+ ("sides",  "Let's look at both sides."),
+ ("for",    "Musk points to A.I. solving tough math problems, and building software in weeks instead of years."),
+ ("against","But A.I. pioneer Yann LeCun pushed back."),
+ ("car",    "A.I. still can't fully drive a car on its own. Something a teenager learns in about twenty hours."),
+ ("limits", "Many researchers agree: fast progress is not the Singularity. And A.I. still hits hard limits on computing power and energy."),
+ ("you",    "So what does this mean for you?"),
+ ("jobs",   "One. Jobs. Routine coding, writing and analysis are being automated first."),
+ ("skills", "Two. Skills. The winners will be people who direct A.I., not those who compete with it."),
+ ("sec",    "Three. Security. Smarter A.I. means smarter scams, deepfakes and cyber attacks."),
+ ("control","Four. Control. When machines outthink us, who checks the machine?"),
+ ("end",    "Hype or history, one thing is certain. The curve is bending. Are you ready?"),
+ ("sign",   "This is Ankit Jha. Stay tuned for more."),
+]
