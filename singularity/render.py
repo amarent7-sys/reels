@@ -7,7 +7,9 @@ name = sys.argv[1]  # v1 / v2
 mode = sys.argv[2]  # still / full
 info = json.load(open(f"{name}_segs.json"))
 SC = scenes.V1S if name == "v1" else scenes.V2S
-LABEL = "     " + getattr(scenes, "SERIES", "THE SINGULARITY") + "  ·  PART " + ("1" if name == "v1" else "2")
+SERIES = getattr(scenes, "SERIES", "THE SINGULARITY")
+TWO = os.path.exists("v2_segs.json")
+LABEL = "     " + SERIES + (("  \u00b7  PART " + ("1" if name == "v1" else "2")) if TWO else "")
 DUR = info["duration"]; segs = info["segs"]
 groups = build_words(segs)
 

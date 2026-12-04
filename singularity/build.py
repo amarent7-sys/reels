@@ -4,7 +4,10 @@ import os, sys, glob, shutil, zipfile, subprocess, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
-OUT = os.path.join(HERE, "..", "videos", sys.argv[1] if len(sys.argv) > 1 else "singularity")
+REPO = HERE
+while not os.path.isdir(os.path.join(REPO, ".git")) and os.path.dirname(REPO) != REPO:
+    REPO = os.path.dirname(REPO)
+OUT = os.path.join(REPO, "videos", sys.argv[1] if len(sys.argv) > 1 else os.path.basename(HERE))
 
 ASSETS = {
     "kokoro.onnx": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
@@ -30,13 +33,14 @@ def run(*cmds):
         if p.wait() != 0: sys.exit(f"failed: {p.args}")
 
 run([sys.executable, "tts.py"])
-run([sys.executable, "music.py", "v1"], [sys.executable, "music.py", "v2"])
-run([sys.executable, "render.py", "v1", "full"], [sys.executable, "render.py", "v2", "full"])
+PARTS = [v for v in ("1", "2") if os.path.exists(f"v{v}_segs.json")]
+run(*[[sys.executable, "music.py", f"v{v}"] for v in PARTS])
+run(*[[sys.executable, "render.py", f"v{v}", "full"] for v in PARTS])
 os.makedirs(OUT, exist_ok=True)
 MIX = ("[1:a]aresample=48000,highpass=f=70,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,volume=1.6,asplit=2[vo][sc];"
        "[2:a]volume=0.32[mu];[mu][sc]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=300[duck];"
        "[vo][duck]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]")
-for v in ("1", "2"):
+for v in PARTS:
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"parts_v{v}/list.txt", "-c", "copy", f"vid_v{v}.mp4"])
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"vid_v{v}.mp4", "-i", f"v{v}_voice.wav", "-i", f"v{v}_music.wav",
          "-filter_complex", MIX, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",

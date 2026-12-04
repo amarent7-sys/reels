@@ -1,10 +1,12 @@
 import json, sys, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
-from scripts import V1, V2
+import scripts
+V1 = getattr(scripts, "V1", []); V2 = getattr(scripts, "V2", [])
 k = Kokoro("kokoro.onnx", "voices.bin")
 VOICE, SPEED = sys.argv[1] if len(sys.argv) > 1 else "am_michael", 1.2
 PRON = {"LeCun": "Luhkun", "Kurzweil": "Kurzwile", "Jha": "Jhaa", "deepfakes": "deep fakes"}
 for name, lines in (("v1", V1), ("v2", V2)):
+    if not lines: continue
     out, t, segs = [], 0.35, []
     sr = 24000
     out.append(np.zeros(int(0.35 * sr), np.float32))

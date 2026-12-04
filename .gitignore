@@ -1,0 +1,11 @@
+# build-only files (never commit)
+**/kokoro.onnx
+**/voices.bin
+**/inter.zip
+**/fonts/
+**/parts_v*/
+**/stills/
+**/*.wav
+**/vid_v*.mp4
+**/v*_segs.json
+**/__pycache__/
