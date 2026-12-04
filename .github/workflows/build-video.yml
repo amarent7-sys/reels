@@ -1,0 +1,37 @@
+name: Build animated video
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: Folder holding the video code
+        required: true
+        default: singularity
+permissions:
+  contents: write
+concurrency:
+  group: build-video
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q kokoro-onnx soundfile pillow numpy
+      - name: Build videos
+        run: python "${{ inputs.folder }}/build.py" "${{ inputs.folder }}"
+      - name: Save videos to the repo
+        run: |
+          git config user.name video-bot
+          git config user.email video-bot@users.noreply.github.com
+          git add "videos/${{ inputs.folder }}"
+          git commit -m "Add videos for ${{ inputs.folder }}" || echo nothing to commit
+          git pull --rebase origin main
+          git push origin HEAD:main
