@@ -29,7 +29,9 @@ def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
 def eo(x): x = clamp(x); return 1 - (1 - x) ** 3
 def eio(x): x = clamp(x); return 4 * x ** 3 if x < .5 else 1 - (-2 * x + 2) ** 3 / 2
 def eback(x):
-    x = clamp(x); c1 = 1.70158; c3 = c1 + 1
+    x = clamp(x)
+    if x <= 0: return 0.0
+    c1 = 1.70158; c3 = c1 + 1
     return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2
 def prog(t, a, b): return clamp((t - a) / (b - a)) if b > a else float(t >= a)
 def lerp(a, b, t): return a + (b - a) * t
