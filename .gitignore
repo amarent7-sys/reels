@@ -9,3 +9,4 @@
 **/vid_v*.mp4
 **/v*_segs.json
 **/__pycache__/
+**/r*.log
