@@ -21,7 +21,7 @@ This adapts the `animated-news-short` skill / `daily/RUNBOOK.md` to the legal se
 ## 3. Pick the judgement
 - Search for Supreme Court of India judgements from the last 2-5 days (advocatekhoj.com judgement list, livelaw.in/sc-judgments, scconline.com blog, verdictum.in, barandbench.com, lawbeat, lawchakra).
 - Prefer rulings that matter to ordinary people (jobs, pensions, police, property, consumers, family, exams, rights).
-- Skip anything already in `legal/LOG.md`, `daily/LOG.md` legal rows, or the channel's last 15 uploads.
+- Skip any case already in `legal/LOG.md` (including rows marked MADE), `daily/LOG.md` legal rows, or the channel's last 15 uploads.
 - Confirm case name, citation, bench, date and every number in at least two sources. Drop what you can't confirm.
 - No legal advice, no naming private victims, nothing sub judice framed as final.
 
@@ -33,7 +33,7 @@ This adapts the `animated-news-short` skill / `daily/RUNBOOK.md` to the legal se
 - Mispronunciations: add phoneme fixes to `PHFIX` in tts.py (पेंशन is already fixed).
 
 ## 5. Scenes (`scenes.py`)
-- Start from `legal/example/scenes.py`: same imports, `engine.CITE = "<citation>"`, `SERIES = "सर्वोच्च न्यायालय के फ़ैसले"`, `from intro import s_intro`, the `s_sign` end card, `V1S` mapping every scene id, `V2S = {}`.
+- Easiest: `from lib import *` (legal/kit/lib.py has ready scene factories: court, bignum, checklist, stampcard, vs, quote, timeline, icon, outro; see legal/2026-12-05-batch-*/scenes.py). Or start from `legal/example/scenes.py`: same imports, `engine.CITE = "<citation>"`, `SERIES = "सर्वोच्च न्यायालय के फ़ैसले"`, `from intro import s_intro`, the `s_sign` end card, `V1S` mapping every scene id, `V2S = {}`.
 - One animation per sentence, in y 330-1250 (captions sit at y~1440). Navy-and-gold court look only. No starfield/tech look, no real logos, no photos of judges.
 - Devanagari text must use `spacing=0`.
 
