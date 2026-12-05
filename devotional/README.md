@@ -5,9 +5,9 @@ Separate from `legal/`. Nothing here is posted or scheduled.
 ## Samples
 | Folder | Format | Length | Slot it fits |
 |---|---|---|---|
-| `s1-hanuman-bhajan` | Short, Tuesday Hanuman Chalisa lines with dholak and harmonium bed | 43 s | 10 AM |
+| `s1-hanuman-bhajan` | Short, "सुबह का मंत्र": two Chalisa lines + simple meaning + blessing (no singing), female voice | 42 s | 10 AM |
 | `s2-ganesh-fact` | Short, "क्या आप जानते हैं?" why Ganesh ji is worshipped first | 53 s | 2 PM |
-| `s3-sudama-story` | Short, emotional story of Krishna and Sudama | 57 s | 10 PM |
+| `s3-sudama-story` | Short, emotional story of Krishna and Sudama, female voice | 56 s | 10 PM |
 | `s4-markandeya-katha` | 16:9 long video, Monday katha of Markandeya and Mahadev, with thumbnail | 3 min | 6 PM |
 
 ## How a sample is built
@@ -19,3 +19,5 @@ Separate from `legal/`. Nothing here is posted or scheduled.
 
 ## Images
 All from Wikimedia Commons, public domain (Raja Ravi Varma and Ravi Varma Press prints, Bhagavata Purana miniature). Sources in `images/CREDITS.json`. Ankit's own images or AI-generated art can be dropped into `images/` and used the same way.
+
+Voices alternate by slot: female `hf_alpha` (10 AM, 10 PM), male `hm_omega` (2 PM, 6 PM katha).
