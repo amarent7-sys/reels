@@ -53,6 +53,10 @@ def endcard(img, spec, lt, d):
 def frame(t, s):
     spec = SC[s["scene"]]; lt = t - s["start"]; dur = s["end"] - s["start"]
     p = clamp(lt / max(dur, .01))
+    if spec.get("kind") == "cover2":
+        # scroll-stopping first frame (see cover2.py): tight deity face + glow + big hook. Static, so frame 0 = thumbnail.
+        import cover2
+        return cover2.make(kenburns(spec["img"], 0.0, spec["kb"]), spec)
     img = kenburns(spec["img"], p, spec["kb"])
     if spec.get("dim"): img = Image.blend(img, Image.new("RGB", (W, H), (20, 6, 0)), spec["dim"])
     img = atmosphere(img, t, petals=spec.get("petals", True))
