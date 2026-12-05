@@ -1,13 +1,16 @@
 # Weekly roundup scenes: only SPEC changes each week. Templates live in wkit.py (legal/weekly-kit).
 import engine
 from wkit import build, SERIES
+import os
+FACE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "face.jpg")  # copy the chosen legal/faces/*.jpg here as face.jpg (thinking-woman-1 for this sample)
 engine.CITE = "28 नवंबर – 4 दिसंबर 2026"
 SERIES = SERIES + "  ·  साप्ताहिक"
 SPEC = {
+ "intro":  ("cover", dict(photo=FACE, hook="पुलिस प्रमुख से\nचुनाव आयोग तक", sub="इस हफ़्ते के 3 बड़े फ़ैसले", weekrange="28 नवंबर – 4 दिसंबर 2026", cy=0.3)),
  "title":  ("title", dict(title=["इस सप्ताह", "के फ़ैसले"], sub="28 नवंबर – 4 दिसंबर 2026", pill_text="हर शुक्रवार")),
  "hook":   ("point", dict(lines=["पुलिस प्रमुख का चयन", "शिक्षकों की परीक्षा", "चुनाव आयुक्तों पर सुनवाई"], ico="scales")),
  "glance": ("glance", dict(head="इस हफ़्ते की तीन बड़ी ख़बरें", items=["पुलिस प्रमुख: नए नियम", "संविदा शिक्षक: टेट ज़रूरी", "चुनाव आयुक्त: संविधान पीठ"])),
- "s1":     ("story", dict(num=1, title=["पुलिस प्रमुख की", "नियुक्ति के नए नियम"], date="1 दिसंबर 2026", ico="badge")),
+ "s1":     ("story", dict(num=1, title=["पुलिस प्रमुख की", "नियुक्ति के नए नियम"], date="1 दिसंबर 2026", ico="badge", caseno="रिट याचिका (दीवानी) 310/1996")),
  "s1a":    ("point", dict(lines=["मुख्य न्यायाधीश", "सूर्यकांत की पीठ"], ico="pillars", tag="पूरे देश पर लागू", tag_c="maroon")),
  "s1b":    ("timeline", dict(head="कहानी अब तक", items=[("2006", "प्रकाश सिंह फ़ैसला"), ("नियम", "तीन वरिष्ठ में से चयन"), ("अवधि", "कम से कम 2 साल"), ("फिर", "कार्यवाहक प्रमुख"), ("2026", "नए निर्देश")])),
  "s1c":    ("point", dict(lines=["पहले सबसे वरिष्ठ", "स्तर के अधिकारी"], ico="badge", tag="पहली प्राथमिकता", tag_c="teal")),

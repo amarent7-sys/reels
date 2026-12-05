@@ -148,7 +148,7 @@ def t_glance(head, items):
     return f
 
 
-def t_story(num, title, date, ico="scales", c="gold"):
+def t_story(num, title, date, ico="scales", c="gold", caseno=""):
     cc = tone(c)
     def f(d, fx, lt, dur, subs):
         b = eback(prog(lt, 0, .45))
@@ -162,6 +162,12 @@ def t_story(num, title, date, ico="scales", c="gold"):
         r = eback(prog(lt, .8, 1.2))
         if r > 0 and date:
             pill(d, CX, 890 + len(title) * 84 * 1.22 + 40, date, F("bold", int(46 * r)), col(IVORY), col(MAROON))
+        k = eo(prog(lt, 1.0, 1.4))
+        if k > 0 and caseno:
+            y = 890 + len(title) * 84 * 1.22 + 125
+            fc = fit_font(d, caseno, "black", 860, 46); cw = d.textlength(caseno, font=fc)
+            d.rounded_rectangle([CX - cw / 2 - 30, y - 38, CX + cw / 2 + 30, y + 38], radius=18, fill=col((8, 14, 34), 235 * k), outline=col(GOLD, 255 * k), width=4)
+            text(d, (CX, y), caseno, fc, col(GOLD, 255 * k))
         return {"warp": 1.4}
     return f
 
@@ -285,8 +291,26 @@ T = {"title": t_title, "glance": t_glance, "story": t_story, "point": t_point, "
      "bite": t_bite, "next": t_next, "question": t_question, "sign": t_sign}
 
 
+def t_cover(photo, hook, sub, weekrange, cy=0.3, top="इस हफ़्ते के बड़े फ़ैसले"):
+    """Frame-0 thumbnail (FORMAT v2 + COVER FACES, weekly version): Ankit's face-library photo under the red banner,
+    gold chip with the week range, a 2-line hook and a pill. Same layout as legal/kit/cover4.py."""
+    from cover4 import cover4
+    f0 = cover4(photo, hook, sub, weekrange, "", top=top, cy=cy)
+    def f(d, fx, lt, dur, subs):
+        o = f0(d, fx, lt, dur, subs)
+        # cover4 writes "फ़ैसला: <date>" under the chip; paint it over with the weekly line
+        d.rectangle([CX - 300, 1205 + 50, CX + 300, 1205 + 118], fill=col(NAVY))
+        text(d, (CX, 1205 + 84), "हर शुक्रवार · साप्ताहिक", F("bold", 46), col(IVORY), stroke=4, sfill=(5, 8, 20))
+        return o
+    return f
+
+
+T["cover"] = t_cover
+
+
 def build(spec):
-    """spec: {scene_id: (template, kwargs)}; 'intro' is added automatically."""
+    """spec: {scene_id: (template, kwargs)}. 'intro' defaults to the animated series intro; FORMAT v2 sets
+    "intro": ("cover", {...}) so frame 0 is the face cover (render.py skips the wipe on scene 1)."""
     out = {"intro": s_intro}
     for k, (tpl, kw) in spec.items():
         out[k] = T[tpl](**kw)

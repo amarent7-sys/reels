@@ -14,6 +14,17 @@ It follows `legal/RUNBOOK.md` (accounts, language rules, sources, kit, publishin
 - Each case segment shows/says its case number and bench briefly (on screen at least; spoken "पीठ: न्यायमूर्ति X और Y").
 - Post text: list each case with case no., bench and full-judgement link (YouTube/LinkedIn); LinkedIn detailed and escaped as in RUNBOOK.md FORMAT v2 item 7.
 
+## FINAL FORMAT (locked by Ankit, 5 Dec 2026). Same rules as RUNBOOK "FORMAT v2" + "COVER FACES", weekly version
+Change nothing in this format unless Ankit asks for it himself.
+1. **Face cover = frame 0 (thumbnail).** Scene `intro` is `("cover", dict(photo=FACE, hook="<2 lines, \n>", sub="इस हफ़्ते के 3 बड़े फ़ैसले", weekrange="<range>", cy=<face cy>))` from wkit.py (it reuses `legal/kit/cover4.py`, so copy cover4.py and lib.py into the build folder). Pick the face from `legal/faces/faces.json` by the week's main mood, use its `cy`, copy it as `face.jpg` next to scenes.py, and don't reuse a face from the last 3 LOG rows (note the face file in the LOG row). Save `ffmpeg -i weekly.mp4 -frames:v 1 -q:v 2 cover.jpg` and commit it beside weekly.mp4.
+2. **Opening voice:** line 1 is `("intro", "सर्वोच्च न्यायालय के फ़ैसले, साधारण भाषा में।")` on the cover scene. Then the title line.
+3. **Case numbers:** every `story` scene gets `caseno="<type in Hindi> <no>/<year>"` (e.g. "दीवानी अपील 5747/2012", "विशेष अनुमति याचिका 22237/2026", "रिट याचिका (दीवानी) 310/1996"), taken from the judgement header (advocatekhoj judgement page or sci.gov.in PDF). Each story's first spoken line names the bench (न्यायमूर्ति X और न्यायमूर्ति Y). Post texts list case no. + citation + bench + date for every case.
+4. **Titles/captions:** stakes-first hook in the first line, then 👉 bullets (one per story, quick bite, next week), ONE comment question, the cases, full-judgement links, sources, disclaimer, 4-5 hashtags (`legal/example/post-text-v2.md` style). YouTube title ends ` #Shorts`.
+5. **Full judgement link for every case:** advocatekhoj.com judgement page or sci.gov.in PDF, else LiveLaw. YouTube description: links. Instagram: site names (links aren't clickable). LinkedIn: links at the end.
+6. **LinkedIn:** detailed write-up (1,200-2,800 chars): hook line, then per story "मामला/पीठ/तारीख़" + 2-3 bullets on what the court said + "आम आदमी के लिए मतलब", the quick bite, next week, question, "पूरा फ़ैसला पढ़ें:" links, sources, disclaimer, hashtags. Escape ( ) [ ] { } < > @ * _ ~ | with a backslash before posting (not # in hashtags); avoid URLs containing _. Max 3,000 chars. On LinkedIn 429 share limit: don't retry, mark PENDING and add the post to `legal/linkedin-pending.json`.
+7. **Instagram:** pass `cover_url` = raw.githubusercontent URL of cover.jpg. **YouTube:** after upload try `YOUTUBE_UPDATE_THUMBNAIL` with cover.jpg; if it fails, frame 0 already shows the cover.
+8. Header citation chip stays the week range; length limit stays ≤ 178 s.
+
 ## Running order (scene ids → templates in `legal/weekly-kit/wkit.py`)
 | Time | Segment | Template |
 |---|---|---|
