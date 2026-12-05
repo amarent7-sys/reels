@@ -342,3 +342,96 @@ def casecard(kind, num, judges):
                 text(d, (CX, 980 + i * 90), j, F("black", 54), col(WHITE, 255 * eo(prog(lt, 1.9 + i * .3, 2.3 + i * .3))))
         return {"warp": 0.6}
     return f
+
+
+# ---------- cover v3: illustrated expressive face + gavel (no real people) ----------
+SKIN = (214, 160, 120); SKIN_D = (170, 115, 82); HAIR = (30, 24, 22)
+
+def face(d, cx, cy, r, mood="shock", t=0.0):
+    """Cartoon face. mood: shock (O mouth, hands on cheeks), worry (frown, sweat), surprise (open smile)."""
+    # neck + shirt
+    d.rounded_rectangle([cx - r * .9, cy + r * .85, cx + r * .9, cy + r * 1.6], radius=int(r * .4), fill=(245, 245, 240))
+    d.polygon([(cx - r * .25, cy + r * .85), (cx, cy + r * 1.2), (cx + r * .25, cy + r * .85)], fill=(20, 30, 60))
+    d.rectangle([cx - r * .28, cy + r * .6, cx + r * .28, cy + r * .95], fill=SKIN_D)
+    # ears, head
+    for sx in (-1, 1):
+        d.ellipse([cx + sx * r * .92 - r * .18, cy - r * .15, cx + sx * r * .92 + r * .18, cy + r * .25], fill=SKIN_D)
+    d.ellipse([cx - r * .9, cy - r, cx + r * .9, cy + r * .85], fill=SKIN)
+    # hair
+    d.chord([cx - r * .95, cy - r * 1.08, cx + r * .95, cy + r * .1], 180, 360, fill=HAIR)
+    d.rectangle([cx - r * .95, cy - r * .5, cx - r * .78, cy - r * .1], fill=HAIR)
+    d.rectangle([cx + r * .78, cy - r * .5, cx + r * .95, cy - r * .1], fill=HAIR)
+    # eyebrows (raised)
+    lift = r * (.12 if mood != "worry" else .0)
+    for sx in (-1, 1):
+        ex = cx + sx * r * .36
+        if mood == "worry":
+            d.line([(ex - r * .2, cy - r * .3 - (0 if sx == -1 else r * .14)), (ex + r * .2, cy - r * .3 - (r * .14 if sx == -1 else 0))], fill=HAIR, width=max(3, int(r * .09)))
+        else:
+            d.arc([ex - r * .22, cy - r * .5 - lift, ex + r * .22, cy - r * .2 - lift], 200, 340, fill=HAIR, width=max(3, int(r * .09)))
+    # eyes: big whites, small pupils (shock)
+    for sx in (-1, 1):
+        ex, ey = cx + sx * r * .36, cy - r * .05
+        er = r * (.2 if mood != "worry" else .16)
+        d.ellipse([ex - er, ey - er * 1.15, ex + er, ey + er * 1.15], fill=(255, 255, 255), outline=(40, 30, 30), width=max(2, int(r * .03)))
+        pr = er * (.35 if mood == "shock" else .5)
+        d.ellipse([ex - pr, ey - pr, ex + pr, ey + pr], fill=(25, 20, 20))
+    # nose
+    d.arc([cx - r * .1, cy + r * .05, cx + r * .1, cy + r * .28], 300, 90, fill=SKIN_D, width=max(2, int(r * .05)))
+    # mouth
+    if mood == "shock":
+        d.ellipse([cx - r * .18, cy + r * .38, cx + r * .18, cy + r * .75], fill=(90, 20, 30), outline=(50, 10, 15), width=3)
+    elif mood == "surprise":
+        d.chord([cx - r * .32, cy + r * .25, cx + r * .32, cy + r * .72], 0, 180, fill=(90, 20, 30))
+        d.rectangle([cx - r * .25, cy + r * .48, cx + r * .25, cy + r * .54], fill=(255, 255, 255))
+    else:
+        d.arc([cx - r * .28, cy + r * .45, cx + r * .28, cy + r * .8], 200, 340, fill=(90, 20, 30), width=max(3, int(r * .07)))
+        # sweat drop
+        sx_, sy_ = cx + r * .75, cy - r * .45
+        d.polygon([(sx_, sy_ - r * .2), (sx_ - r * .1, sy_), (sx_ + r * .1, sy_)], fill=(140, 200, 255))
+        d.ellipse([sx_ - r * .1, sy_ - r * .08, sx_ + r * .1, sy_ + r * .12], fill=(140, 200, 255))
+    # hands on cheeks (shock / worry)
+    if mood in ("shock", "worry"):
+        for sx in (-1, 1):
+            hx, hy = cx + sx * r * .95, cy + r * .35
+            d.rounded_rectangle([hx - r * .22, hy - r * .45, hx + r * .22, hy + r * .35], radius=int(r * .2), fill=SKIN, outline=SKIN_D, width=3)
+            d.rounded_rectangle([hx - r * .2, hy + r * .3, hx + r * .2, hy + r * .9], radius=int(r * .1), fill=(245, 245, 240))
+    # shock lines
+    if mood != "worry":
+        for k in range(5):
+            a = -math.pi / 2 + (k - 2) * .35
+            x1, y1 = cx + math.cos(a) * r * 1.15, cy - r * .2 + math.sin(a) * r * 1.15
+            x2, y2 = cx + math.cos(a) * r * 1.4, cy - r * .2 + math.sin(a) * r * 1.4
+            d.line([(x1, y1), (x2, y2)], fill=GOLD, width=max(3, int(r * .06)))
+
+
+def gavel(d, cx, cy, s, ang=-.6):
+    ca, sa = math.cos(ang), math.sin(ang)
+    def rot(x, y): return (cx + x * ca - y * sa, cy + x * sa + y * ca)
+    # handle
+    d.polygon([rot(-12 * s, 0), rot(12 * s, 0), rot(12 * s, 170 * s), rot(-12 * s, 170 * s)], fill=(140, 90, 50))
+    # head
+    d.polygon([rot(-70 * s, -40 * s), rot(70 * s, -40 * s), rot(70 * s, 30 * s), rot(-70 * s, 30 * s)], fill=(120, 72, 38))
+    for e in (-70, 70):
+        d.polygon([rot((e - 10) * s, -46 * s), rot((e + 10) * s, -46 * s), rot((e + 10) * s, 36 * s), rot((e - 10) * s, 36 * s)], fill=GOLD)
+    # block
+    d.rounded_rectangle([cx + 30 * s, cy + 150 * s, cx + 190 * s, cy + 190 * s], radius=8, fill=(120, 72, 38))
+
+
+def cover3(hook, sub, mood="shock", top="सुप्रीम कोर्ट का बड़ा फ़ैसला"):
+    def f(d, fx, lt, dur, subs):
+        d.rectangle([0, 270, W, 430], fill=col(RED))
+        text(d, (CX, 350), top, F("black", 78), col(WHITE), stroke=4, sfill=(60, 0, 10))
+        # spotlight
+        d.ellipse([CX - 470, 470, CX + 330, 1150], fill=col(GOLD, 40))
+        face(d, CX - 70, 760, 230, mood, lt)
+        gavel(d, 870, 640, 1.25)
+        lines = hook.split("\n")
+        for i, l in enumerate(lines):
+            fs = 124 if len(l) <= 14 else 100
+            text(d, (CX, 1260 + i * 140), l, F("black", fs), col(GOLD if i == len(lines) - 1 else WHITE), stroke=8, sfill=(5, 8, 20))
+        y = 1260 + len(lines) * 140 + 20
+        pill(d, CX, y, "  " + sub + "  ", F("black", 56), col(WHITE), col(MAG))
+        text(d, (CX, 1790), "सर्वोच्च न्यायालय के फ़ैसले · साधारण भाषा में", F("bold", 40), col(GOLD))
+        return {"warp": 0.4, "nocap": True}
+    return f
