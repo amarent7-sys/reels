@@ -1,0 +1,134 @@
+[
+ {
+  "file": "legal/faces/angry-man-1.jpg",
+  "mood": "angry",
+  "who": "man ~30, hard frown",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/angry-man-2.jpg",
+  "mood": "angry",
+  "who": "man ~25, disgusted frown",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/annoyed-woman-1.jpg",
+  "mood": "annoyed",
+  "who": "woman ~25, eye-roll",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/confused-man-1.jpg",
+  "mood": "confused",
+  "who": "man ~22, scratching head",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/happy-man-1.jpg",
+  "mood": "happy",
+  "who": "man ~35, fist pump, win",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/happy-woman-1.jpg",
+  "mood": "happy",
+  "who": "woman ~25, big smile, open hands",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/relieved-man-1.jpg",
+  "mood": "relieved",
+  "who": "man ~25, eyes closed, calm",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/relieved-woman-1.jpg",
+  "mood": "relieved",
+  "who": "woman ~40, eyes closed, exhaling",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/sad-man-1.jpg",
+  "mood": "sad",
+  "who": "man ~25, disappointed, looking down",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/shocked-man-1.jpg",
+  "mood": "shocked",
+  "who": "man ~28, hand on cheek",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/shocked-man-2.jpg",
+  "mood": "shocked",
+  "who": "man ~25, hands up, mouth open",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/shocked-man-3.jpg",
+  "mood": "shocked",
+  "who": "man ~25, hand on cheek",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/shocked-man-old-1.jpg",
+  "mood": "shocked",
+  "who": "grey-haired man ~50, mouth open",
+  "cy": 0.75
+ },
+ {
+  "file": "legal/faces/shocked-woman-old-1.jpg",
+  "mood": "shocked",
+  "who": "grey-haired woman ~55, mouth open",
+  "cy": 0.75
+ },
+ {
+  "file": "legal/faces/skeptical-man-1.jpg",
+  "mood": "skeptical",
+  "who": "man ~40, doubtful half smile",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/stressed-man-1.jpg",
+  "mood": "worried",
+  "who": "man ~25, hand on temple",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/surprised-woman-1.jpg",
+  "mood": "surprised-happy",
+  "who": "woman ~25, hands on cheeks, excited",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/surprised-woman-2.jpg",
+  "mood": "surprised-happy",
+  "who": "woman ~25, pleasant surprise",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/thinking-woman-1.jpg",
+  "mood": "thinking",
+  "who": "woman ~30, finger on chin, doubtful",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/thinking-woman-2.jpg",
+  "mood": "thinking",
+  "who": "woman ~25, chin on fist",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/worried-woman-1.jpg",
+  "mood": "worried",
+  "who": "woman ~30, biting nails",
+  "cy": 0.3
+ },
+ {
+  "file": "legal/faces/worried-woman-2.jpg",
+  "mood": "worried",
+  "who": "woman ~25, hand on forehead",
+  "cy": 0.3
+ }
+]

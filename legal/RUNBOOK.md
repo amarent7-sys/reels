@@ -67,3 +67,8 @@ This adapts the `animated-news-short` skill / `daily/RUNBOOK.md` to the legal se
 ## 9. Log and report
 - Add a row to `legal/LOG.md`: date | slot | case + topic | YouTube | Instagram | LinkedIn | sources. Commit, push.
 - Final message: 1-3 lines with the title and three links, or exactly why something didn't publish.
+
+## COVER FACES (from 6 Dec 2026, Ankit's own Gemini faces)
+- Cover = `legal/kit/cover4.py` `cover4(photo, hook, sub, caseno, date, cy=...)`: photo face under the red banner, gold chip with the short case number in Hindi (e.g. "दीवानी अपील 5747/2012", "एसएलपी 2388/2025", "रिट याचिका 783/2025"), "फ़ैसला: <date in Hindi month>" line, then hook + pill. Copy cover4.py next to lib.py in the build folder.
+- Pick the face from `legal/faces/faces.json` by the story's mood (shocked / surprised-happy / happy / relieved / worried / sad / angry / annoyed / thinking / confused / skeptical); use that entry's `cy` (crop centre). Don't reuse the face used in the last 3 logged Shorts (note the face file in the LOG row).
+- These replace the illustrated face (cover3). Never use real people's photos.
