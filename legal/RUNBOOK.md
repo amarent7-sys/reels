@@ -28,6 +28,8 @@ This adapts the `animated-news-short` skill / `daily/RUNBOOK.md` to the legal se
 
 ## 2. Catch-up
 - If `legal/LOG.md` has a PENDING row, post that MP4 to the missing platform first, once.
+- LinkedIn backlog: `legal/linkedin-pending.json` holds ready, already-escaped LinkedIn posts. Post today's new Short first, then at most ONE backlog item per run (`LINKEDIN_CREATE_VIDEO_POST` with its video_urn; if the URN is rejected, re-upload the mp4 raw URL with `LINKEDIN_UPLOAD_VIDEO`). On success remove it from the file and fill the LinkedIn cell in LOG.md.
+- LinkedIn 429 "share limit has been reached for unverified members": the profile has a daily share cap. Don't retry in the same run; mark LinkedIn PENDING and add the post to `legal/linkedin-pending.json`.
 
 ## 3. Pick the judgement
 - Search for Supreme Court of India judgements from the last 2-5 days (advocatekhoj.com judgement list, livelaw.in/sc-judgments, scconline.com blog, verdictum.in, barandbench.com, lawbeat, lawchakra).
