@@ -21,3 +21,6 @@ Separate from `legal/`. Nothing here is posted or scheduled.
 All from Wikimedia Commons, public domain (Raja Ravi Varma and Ravi Varma Press prints, Bhagavata Purana miniature). Sources in `images/CREDITS.json`. Ankit's own images or AI-generated art can be dropped into `images/` and used the same way.
 
 Voices alternate by slot: female `hf_alpha` (10 AM, 10 PM), male `hm_omega` (2 PM, 6 PM katha).
+
+## Daily schedule (from 6 Dec 2026)
+See `RUNBOOK.md` and `LOG.md`. Four scheduled runs, each a fresh session: 9:27 (10 AM mantra), 13:27 (2 PM fact), 17:12 (6 PM katha), 21:27 (10 PM story).
