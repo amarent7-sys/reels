@@ -1,3 +1,21 @@
-# Devotional channel (samples)
+# Hindi devotional channel: sample videos (5 Dec 2026)
 
-Separate from legal/. Work in progress.
+Separate from `legal/`. Nothing here is posted or scheduled.
+
+## Samples
+| Folder | Format | Length | Slot it fits |
+|---|---|---|---|
+| `s1-hanuman-bhajan` | Short, Tuesday Hanuman Chalisa lines with dholak and harmonium bed | 43 s | 10 AM |
+| `s2-ganesh-fact` | Short, "क्या आप जानते हैं?" why Ganesh ji is worshipped first | 53 s | 2 PM |
+| `s3-sudama-story` | Short, emotional story of Krishna and Sudama | 57 s | 10 PM |
+| `s4-markandeya-katha` | 16:9 long video, Monday katha of Markandeya and Mahadev, with thumbnail | 3 min | 6 PM |
+
+## How a sample is built
+1. `scripts.py`: `LINES = [(scene, caption, spoken?)]`, pure Hindi. `python3 tts.py` (free Kokoro voice `hm_omega`; models in `/home/user/models`).
+2. `scenes.py`: `LABEL` and `SCENES` = per scene the painting, a Ken Burns move `kb=((zoom0, x0, y0), (zoom1, x1, y1))`, optional `chip`, `kind="cover"` (first frame = thumbnail) or `kind="end"`.
+3. `FONT_DIR=$PWD/fonts python3 render.py still 0.6` to check frames, then `python3 mk.py bhajan|katha out.mp4`.
+   Long 16:9 videos: prefix `LANDSCAPE=1`; render in parallel with `SHARD=k/4` before `mk.py`.
+4. Music (`music.py`) is synthesised here, so there is no copyright risk: tanpura drone, temple bells, conch, plus dholak and harmonium (bhajan) or bansuri line (katha).
+
+## Images
+All from Wikimedia Commons, public domain (Raja Ravi Varma and Ravi Varma Press prints, Bhagavata Purana miniature). Sources in `images/CREDITS.json`. Ankit's own images or AI-generated art can be dropped into `images/` and used the same way.
