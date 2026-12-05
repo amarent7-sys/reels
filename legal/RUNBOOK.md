@@ -1,3 +1,7 @@
+# LOCKED FORMAT (Ankit, 5 Dec 2026)
+Ankit approved the final format and asked to lock it. Scheduled runs must follow this runbook exactly and must NOT change the format, kit (legal/kit), face library (legal/faces), covers, titles/post style, schedule or this runbook. Only Ankit can unlock it by asking explicitly for a change to the Supreme Court judgement videos. Allowed per run: new case folders, LOG.md rows, linkedin-pending.json updates.
+Reference final video: legal/2026-12-06-dda (YouTube PQU3Z6iPiXs).
+
 # Legal Shorts runbook (सर्वोच्च न्यायालय के फ़ैसले, Simply Legal India)
 
 Two Hindi Shorts a day about recent Supreme Court of India judgements. Slots: `11am` and `8pm` IST.
