@@ -9,6 +9,11 @@ It follows `legal/RUNBOOK.md` (accounts, language rules, sources, kit, publishin
 - Header pill: "सर्वोच्च न्यायालय के फ़ैसले · साप्ताहिक"; citation chip = the date range (e.g. "28 नवंबर – 4 दिसंबर 2026").
 - Opens with the series intro (scales + "सर्वोच्च न्यायालय के फ़ैसले"), ends with the अंकित झा card ("हर शुक्रवार, हफ़्ते के फ़ैसले").
 
+## Format v2 additions (5 Dec 2026)
+- Frame 0 = cover/thumbnail: use `cover(hook, sub, top="सुप्रीम कोर्ट: इस हफ़्ते के बड़े फ़ैसले")` from legal/kit/lib.py as the first scene (render.py skips the wipe on scene 1); save frame 0 as cover.jpg; Instagram cover_url + try YOUTUBE_UPDATE_THUMBNAIL.
+- Each case segment shows/says its case number and bench briefly (on screen at least; spoken "पीठ: न्यायमूर्ति X और Y").
+- Post text: list each case with case no., bench and full-judgement link (YouTube/LinkedIn); LinkedIn detailed and escaped as in RUNBOOK.md FORMAT v2 item 7.
+
 ## Running order (scene ids → templates in `legal/weekly-kit/wkit.py`)
 | Time | Segment | Template |
 |---|---|---|

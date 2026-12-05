@@ -9,6 +9,17 @@ This adapts the `animated-news-short` skill / `daily/RUNBOOK.md` to the legal se
 - LinkedIn: `linkedin_adenia-fangle` ("Simplylegal India" profile).
 - NEVER: youtube_modoc-rubine, youtube_bedaze-bethel, instagram_bowed-anay, linkedin_souter-stract (other series / personal).
 
+
+## FORMAT v2 (Ankit, 5 Dec 2026) — applies to every Short from 6 Dec
+1. **Cover first frame (thumbnail):** scene 1 is `cover(hook, sub)` from `legal/kit/lib.py`: red banner "सुप्रीम कोर्ट का बड़ा फ़ैसला", scales, a 2-line bold hook with a number or stakes (e.g. "18 साल बाद\nमिला ब्याज", "पट्टा ख़त्म,\nज़मीन वापस!") and a short sub-line. It is fully drawn at frame 0 (render.py skips the wipe on scene 1), so frame 0 = thumbnail. Save it: `ffmpeg -i part-1.mp4 -frames:v 1 -q:v 2 cover.jpg` and commit it next to part-1.mp4. Hooks must be true to the judgement (no exaggeration).
+2. **Opening voice (pure Hindi):** line 1 `("intro", "सर्वोच्च न्यायालय के फ़ैसले, साधारण भाषा में।")` on the cover scene; line 2 `("case", "आज का मामला: <type> <no>/<year>। पीठ: न्यायमूर्ति X और न्यायमूर्ति Y।", <spoken with numbers in Hindi words>)` on `casecard(type, "no / year", [full judge names])`. Get the case number (Civil Appeal / SLP / WP no.) and bench from the judgement header (advocatekhoj.com judgement page or sci.gov.in PDF). Types in Hindi: दीवानी अपील, आपराधिक अपील, विशेष अनुमति याचिका (दीवानी/आपराधिक), रिट याचिका (दीवानी/आपराधिक), स्थानांतरण याचिका.
+3. Then the story (no separate hook line; the cover is the hook). Keep total ≤ 58.5 s: cut lines rather than speeding the voice.
+4. `engine.CITE` = neutral citation (2026 INSC nnnn) if known, else the LiveLaw citation.
+5. **Titles/captions (viral-style but factual):** stakes-first hook in the first line (before the "more" cut), e.g. "18 साल बाद मिला टैक्स रिफंड का ब्याज! सुप्रीम कोर्ट का बड़ा फ़ैसला #Shorts". Then 3-5 👉 bullet facts, ONE comment question, case no. + citation + bench + date, full-judgement link, sources, disclaimer, 4-5 hashtags. Template: `legal/example/post-text-v2.md`.
+6. **Full judgement link** on every platform: prefer the advocatekhoj.com judgement page (full text) or the sci.gov.in PDF; else the LiveLaw judgement page. YouTube description: link. Instagram: links aren't clickable, so write the site name. LinkedIn: link at the end.
+7. **LinkedIn:** detailed text (1,200-2,500 chars): hook line, मामला/पीठ/तारीख़, "क्या हुआ था?" bullets, "सुप्रीम कोर्ट ने क्या कहा?" bullets, "आम आदमी के लिए मतलब", question, "पूरा फ़ैसला पढ़ें: <url>", sources, disclaimer, hashtags. BEFORE posting, escape ( ) [ ] { } < > @ * _ ~ | with a backslash (LinkedIn's text format cuts the post at an unescaped one). Don't escape # in hashtags. Avoid URLs containing _ ; pick another source link. Max 3,000 chars.
+8. **Instagram cover:** pass `cover_url` = raw.githubusercontent URL of cover.jpg in INSTAGRAM_POST_IG_USER_MEDIA. **YouTube:** after upload, try `YOUTUBE_UPDATE_THUMBNAIL` with the cover.jpg raw URL; if it fails (Shorts/unverified channel), the first frame already shows the cover.
+
 ## 1. Setup
 - Clone this repo (push access). Folder: `legal/<YYYY-MM-DD>-<slot>` (IST date).
 - `pip install --break-system-packages kokoro-onnx soundfile`. Models from

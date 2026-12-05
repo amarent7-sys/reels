@@ -304,3 +304,41 @@ def ic_lens(d, cx, cy, s, lt):
 
 def ic_doc(d, cx, cy, s, lt):
     folder(d, cx, cy, 460 * s, 340 * s, 255, GOLD)
+
+
+# ---------- cover (thumbnail) + case card ----------
+def cover(hook, sub, top="सुप्रीम कोर्ट का बड़ा फ़ैसला"):
+    """First scene = thumbnail. Fully drawn at t=0 (no fade) so frame 0 works as the cover."""
+    def f(d, fx, lt, dur, subs):
+        d.rectangle([0, 300, W, 460], fill=col(RED))
+        text(d, (CX, 380), top, F("black", 76), col(WHITE))
+        rings(d, CX, 700, lt + .6, GOLD, n=3, rmax=330, period=1.6, w=4)
+        scales(d, CX, 690, 150, GOLD)
+        lines = hook.split("\n")
+        for i, l in enumerate(lines):
+            fs = 118 if len(l) <= 14 else 96
+            text(d, (CX, 960 + i * 135), l, F("black", fs), col(GOLD if i == len(lines) - 1 else WHITE), stroke=6, sfill=(5, 8, 20))
+        y = 960 + len(lines) * 135 + 30
+        pill(d, CX, y, "  " + sub + "  ", F("black", 56), col(WHITE), col(MAG))
+        text(d, (CX, 1700), "सर्वोच्च न्यायालय के फ़ैसले · साधारण भाषा में", F("bold", 40), col(GOLD))
+        return {"warp": 0.4, "nocap": True}
+    return f
+
+
+def casecard(kind, num, judges):
+    def f(d, fx, lt, dur, subs):
+        q = eo(prog(lt, 0, .4))
+        text(d, (CX, 410), "आज का मामला", F("black", 80), col(GOLD, 255 * q))
+        p = eback(prog(lt, .2, .6))
+        if p > 0:
+            d.rounded_rectangle([90, 500, 990, 760], radius=26, fill=col(PANEL), outline=col(GOLD), width=4)
+            text(d, (CX, 570), kind, F("black", int(50 * p)), col(GREY))
+            text(d, (CX, 670), num, F("black", int(84 * p)), col(WHITE))
+        k = eback(prog(lt, 1.6, 2.0))
+        if k > 0:
+            d.rounded_rectangle([90, 810, 990, 1220], radius=26, fill=col(PANEL), outline=col(CYAN), width=4)
+            text(d, (CX, 880), "पीठ", F("black", int(56 * k)), col(CYAN))
+            for i, j in enumerate(judges):
+                text(d, (CX, 980 + i * 90), j, F("black", 54), col(WHITE, 255 * eo(prog(lt, 1.9 + i * .3, 2.3 + i * .3))))
+        return {"warp": 0.6}
+    return f

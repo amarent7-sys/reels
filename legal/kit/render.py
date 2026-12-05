@@ -33,7 +33,7 @@ def frame(t, s):
     base = finish(base)
     if not o.get("nocap"): draw_captions(base, groups, t)
     header(base, t, LABEL, DUR)
-    base = transition(base, lt)
+    if s is not sc[0]: base = transition(base, lt)
     return base
 
 if mode == "still":
