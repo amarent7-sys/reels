@@ -1,0 +1,10 @@
+parts/
+stills/
+voice_orig.wav
+voice.wav
+music.wav
+vid.mp4
+nyay-ka-deep.mp4
+preview.mp4
+__pycache__/
+*.log
