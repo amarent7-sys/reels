@@ -11,7 +11,8 @@ This adapts the `animated-news-short` skill / `daily/RUNBOOK.md` to the legal se
 - YouTube: `youtube_scot-cholic` (Simply Legal India).
 - Instagram: `instagram_arcate-atwin` (@simplylegalindia, ig_user_id 29215653794764461).
 - LinkedIn: `linkedin_adenia-fangle` ("Simplylegal India" profile).
-- NEVER: youtube_modoc-rubine, youtube_bedaze-bethel, instagram_bowed-anay, linkedin_souter-stract (other series / personal).
+- NEVER: youtube_modoc-rubine, youtube_bedaze-bethel, youtube_conin-dayal (Simply Devotional India, now Composio's DEFAULT YouTube account), instagram_bowed-anay, linkedin_souter-stract (other series / personal).
+- SAFETY: pass `account` explicitly on EVERY Composio call (uploads, thumbnails, publish, permalink, LinkedIn), including inside workbench `run_composio_tool(..., account=...)`. Never rely on the default account. After a YouTube upload, check the response's `channelTitle` is "Simply Legal India"; if not, stop, don't post elsewhere, and report it.
 
 
 ## FORMAT v2 (Ankit, 5 Dec 2026) — applies to every Short from 6 Dec
@@ -61,10 +62,11 @@ This adapts the `animated-news-short` skill / `daily/RUNBOOK.md` to the legal se
 
 ## 7. Commit and push
 - `git add legal/<folder> videos/legal/<folder> legal/LOG.md`; never commit models, fonts/, wav, segs. Push to main.
+- Scheduled runs start on a `claude/project-thread-*` branch, so a plain push never reaches main (the 6 Dec 11am run was found only on its branch, and the next run could repeat the case). ALWAYS finish with `git fetch origin main && git rebase origin/main && git push origin HEAD:main`, then confirm with `git log origin/main -1`. If main rejects the push, fix and retry; do not leave the work only on the branch.
 
 ## 8. Publish (failure on one platform must not stop the others)
 - YouTube: `GITHUB_GET_RAW_REPOSITORY_CONTENT` for the MP4 s3key, then `YOUTUBE_MULTIPART_UPLOAD_VIDEO` with account youtube_scot-cholic, public, categoryId "27", Hindi title <= 70 chars ending ` #Shorts`, description: 2-3 Hindi lines, case name + citation, `Sources:` line, "यह वीडियो केवल जानकारी के लिए है, कानूनी सलाह नहीं। आवाज़ AI से बनाई गई है।", 4-5 hashtags; 8-12 tags (Hindi + English). On quota/429: don't retry, mark PENDING.
-- Instagram: `INSTAGRAM_POST_IG_USER_MEDIA` (REELS, share_to_feed true, video_url = raw.githubusercontent URL) then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` (max_wait_seconds 300), then `INSTAGRAM_GET_IG_MEDIA` for the permalink. Caption: hook, 3-4 bullet points, the question, case + Sources, disclaimer, 4-5 plain `#` hashtags. Retry once with a new container on failure.
+- Instagram (account instagram_arcate-atwin on every call): `INSTAGRAM_POST_IG_USER_MEDIA` (REELS, share_to_feed true, video_url = raw.githubusercontent URL) then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` (max_wait_seconds 300), then `INSTAGRAM_GET_IG_MEDIA` for the permalink. Caption: hook, 3-4 bullet points, the question, case + Sources, disclaimer, 4-5 plain `#` hashtags. Retry once with a new container on failure.
 - LinkedIn: `LINKEDIN_UPLOAD_VIDEO` (video_url = raw URL) then `LINKEDIN_CREATE_VIDEO_POST` (PUBLIC) with account linkedin_adenia-fangle. Commentary: Hindi summary with numbered key points, a discussion question, case + Sources, disclaimer, 4-5 hashtags.
 - Format reference: `legal/example/post-text.md`.
 
