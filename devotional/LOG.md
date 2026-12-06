@@ -8,3 +8,4 @@
 | 2026-12-06 | 10am | Ram (Sunday) | मंगल: राम नाम मनिदीप (Manas doha 21) | _jkcUtyf6mU | ramapanchayan, ram_bharat | thumb pending (channel unverified); channelId verified |
 | 2026-12-06 | samples | all | 5 earlier videos (c1..c5 covers-v2) | 051CvSJMmTM hI-KaErg4B0 CQJghdXo9yE 1NloGivyAko UBn5C-fTZY0 | - | thumb pending (channel unverified) |
 | 2026-12-06 | 2pm | Surya (Sunday) | Konark wheels as a stone clock (क्या आप जानते हैं?) | 0Y7NCTS5tCQ | surya_horses, konark_wheel, surya_konark (3 new images added) | thumb pending (channel unverified); channelId verified |
+| 2026-12-06 | 6pm | Ram (Sunday) | शबरी और श्रीराम, नवधा भक्ति (long, 3m11s) | 3Q-jKy1ALuI | ramapanchayan, ram_bharat | thumb pending (channel unverified; thumb.jpg saved); channelId verified |
