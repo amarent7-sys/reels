@@ -62,6 +62,7 @@ This adapts the `animated-news-short` skill / `daily/RUNBOOK.md` to the legal se
 
 ## 7. Commit and push
 - `git add legal/<folder> videos/legal/<folder> legal/LOG.md`; never commit models, fonts/, wav, segs. Push to main.
+- Scheduled runs start on a `claude/project-thread-*` branch, so a plain push never reaches main (the 6 Dec 11am run was found only on its branch, and the next run could repeat the case). ALWAYS finish with `git fetch origin main && git rebase origin/main && git push origin HEAD:main`, then confirm with `git log origin/main -1`. If main rejects the push, fix and retry; do not leave the work only on the branch.
 
 ## 8. Publish (failure on one platform must not stop the others)
 - YouTube: `GITHUB_GET_RAW_REPOSITORY_CONTENT` for the MP4 s3key, then `YOUTUBE_MULTIPART_UPLOAD_VIDEO` with account youtube_scot-cholic, public, categoryId "27", Hindi title <= 70 chars ending ` #Shorts`, description: 2-3 Hindi lines, case name + citation, `Sources:` line, "यह वीडियो केवल जानकारी के लिए है, कानूनी सलाह नहीं। आवाज़ AI से बनाई गई है।", 4-5 hashtags; 8-12 tags (Hindi + English). On quota/429: don't retry, mark PENDING.
