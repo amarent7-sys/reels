@@ -10,3 +10,4 @@
 | 2026-12-06 | 2pm | Surya (Sunday) | Konark wheels as a stone clock (क्या आप जानते हैं?) | 0Y7NCTS5tCQ | surya_horses, konark_wheel, surya_konark (3 new images added) | thumb pending (channel unverified); channelId verified |
 | 2026-12-06 | 6pm | Ram (Sunday) | शबरी और श्रीराम, नवधा भक्ति (long, 3m11s) | 3Q-jKy1ALuI | ramapanchayan, ram_bharat | thumb pending (channel unverified; thumb.jpg saved); channelId verified |
 | 2026-12-08 | 10pm | Hanuman (Tue) | भक्त की कहानी: सीता की माला, हनुमान का हृदय | USREkBvZQYc | ramapanchayan | thumb pending (channel unverified); channelId verified; sources instaastro + hindu-blog; run fired late (Dec 7 23:00 UTC) |
+| 2026-12-08 | 10am | Hanuman (Tue) | सुबह का मंत्र: चालीसा 21-22 (सब सुख लहै तुम्हारी सरना) | H2gmxsl6rsM | hanuman_darbar, hanuman_mountain, hanuman_lifts | thumb pending (channel unverified; also quotaExceeded on thumbnail call); channelId verified |
