@@ -1,0 +1,7 @@
+*.wav
+segs.json
+parts/
+stills/
+vid.mp4
+*.log
+s?.mp4
