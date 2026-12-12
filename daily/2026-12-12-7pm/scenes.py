@@ -61,13 +61,13 @@ def s_states(d, fx, lt, dur, subs):
     hdr(d, "U.S. STATE UNEMPLOYMENT SYSTEMS", GOLD, lt)
     r = random.Random(3)
     hit = r.sample(range(50), 17)
-    n = int(17 * eio(prog(lt, .8, 3.2)) + .5)
+    n = max(1, int(17 * eio(prog(lt, 0, 2.6)) + .5))
     lit = set(hit[:n])
     for i in range(50):
         x, y = 135 + (i % 10) * 90, 450 + (i // 10) * 90
         c = RED if i in lit else (40, 56, 86)
         d.rounded_rectangle([x, y, x + 72, y + 72], radius=14, fill=col(c))
-    text(d, (CX, 1010), f"{n}+", F("anton", 210), col(RED))
+    text(d, (CX, 1010), f"{n}+" if n == 17 else f"{n}", F("anton", 210), col(RED))
     title(d, "STATES HIT", 1145, 80)
     q = eback(prog(lt, dur - 1.8, dur - 1.4))
     if q > 0:
