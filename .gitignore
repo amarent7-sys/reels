@@ -1,0 +1,11 @@
+# Build artifacts for the daily Short pipeline (see daily/RUNBOOK.md)
+daily/*/kokoro.onnx
+daily/*/voices.bin
+daily/*/inter.zip
+daily/*/fonts/
+daily/*/*.wav
+daily/*/v*_segs.json
+daily/*/parts_*/
+daily/*/stills/
+daily/*/vid_*.mp4
+daily/*/__pycache__/
