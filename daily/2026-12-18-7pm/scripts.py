@@ -1,0 +1,15 @@
+V1 = [
+ ("hook",     "A perfect ten. For hackers."),
+ ("what",     "On December sixteenth, Cisco disclosed a critical flaw in its ASA and FTD firewalls."),
+ ("score",    "It scores ten out of ten, the maximum severity rating."),
+ ("noauth",   "An attacker needs no password. Just network access to the VPN service."),
+ ("impact",   "They can crash the firewall, or run code on it as root."),
+ ("exploited","Worse, Cisco says attackers were already exploiting it. It learned of attacks in November."),
+ ("unknown",  "Who is behind it, and how many were hit, has not been disclosed."),
+ ("cisa",     "The U.S. agency CISA listed it as exploited, giving federal agencies until December nineteenth."),
+ ("nofix",    "Cisco says there is no workaround. The only fix is updating the software."),
+ ("affected", "It affects firewalls with remote access VPN switched on."),
+ ("safe1",    "Stay safe. If you run these devices, patch now, and save your logs first."),
+ ("safe2",    "Rotate passwords and certificates if you suspect a break in. Not sure? Ask your IT team today."),
+ ("sign",     "This is Ankit Jha. Stay tuned for more."),
+]

@@ -1,0 +1,10 @@
+kokoro.onnx
+voices.bin
+fonts/
+inter.zip
+parts_v*/
+stills/
+*.wav
+vid_v*.mp4
+v*_segs.json
+__pycache__/
