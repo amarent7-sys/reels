@@ -1,0 +1,15 @@
+V1 = [
+ ("hook",    "Fake F.B.I. agents. Made with A.I."),
+ ("raid",    "On December twenty-second, the Philippines' N.B.I. raided a scam hub that allegedly used A.I. deepfakes to pose as the F.B.I."),
+ ("set",     "Rooms looked like American police offices, with U.S. flags, fake badges and photos of officials."),
+ ("call",    "Workers phoned Americans, said they had broken the law, and demanded payment."),
+ ("face",    "N.B.I. director Melvin Matibag said the scammers use people's faces through deepfake technology."),
+ ("rescued", "Twenty-two people were rescued. Fourteen Filipinos, and eight foreigners."),
+ ("arrest",  "Six Taiwanese nationals were arrested, and could face anti-trafficking charges."),
+ ("lured",   "Workers say they were lured by job offers, then had their passports taken."),
+ ("unk",     "Victims' losses have not been disclosed."),
+ ("safe1",   "Real police never demand payment over a phone call."),
+ ("safe2",   "Hang up, and call the agency on its official number. Never pay, never share codes."),
+ ("ask",     "Would you spot a deepfake officer?"),
+ ("sign",    "This is Ankit Jha. Stay tuned for more."),
+]
