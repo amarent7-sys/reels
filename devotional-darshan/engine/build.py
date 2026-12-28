@@ -3,7 +3,9 @@
 #   python3 engine/build.py mix RUN_DIR          -> RUN_DIR/out/mix_ln.wav (music, bells, voice; loudness -14 LUFS)
 #   python3 engine/build.py stills RUN_DIR       -> RUN_DIR/stills/*.jpg + contact.jpg (look at these before the video)
 #   python3 engine/build.py video RUN_DIR        -> RUN_DIR/out/short.mp4
+#   python3 engine/build.py post RUN_DIR         -> RUN_DIR/post.json (YouTube title, description, tags)
 #   python3 engine/build.py check RUN_DIR        -> prints PASS/FAIL (size, length, resolution, audio)
+#   python3 engine/build.py all RUN_DIR          -> all of the above in order
 # RUN_DIR is devotional-darshan/runs/<YYYY-MM-DD>-<slot>; its name gives the date and slot (10am or 6pm).
 # Optional RUN_DIR/lines.json {"n1": "...", "n2": "...", "n3": "..."} = fresh lines recorded into RUN_DIR/voice/<key>.flac.
 import json, os, re, subprocess, sys, datetime
@@ -85,6 +87,34 @@ def prepare(run):
     json.dump(day, open(os.path.join(run, 'day.json'), 'w'), ensure_ascii=False, indent=1)
     print(f'prepared {wd} {slot}: {dur:.1f}s, gaps x{g:.2f}; takes: ' + ', '.join(f'{k}={T[k]["src"]}' for k in T))
 
+
+TITLES_AM = ['{day} {deity} दर्शन 🙏 {mantra} | {greet}', '{greet} 🙏 आज {day} के दर्शन | {mantra}', '{day} सुबह के दर्शन 🌺 {deity} | {mantra} (3 बार)',
+             'आज {day} है, {deity} के दर्शन कीजिए 🙏 {mantra}']
+TITLES_PM = ['{day} संध्या दर्शन 🪔 {deity} | {mantra}', 'शुभ संध्या 🪔 {deity} के दर्शन | {greet}', '{day} शाम की आरती दर्शन 🙏 {mantra}',
+             'संध्या दर्शन: {deity} 🪔 {mantra} | {greet}']
+def post(run):
+    day = json.load(open(os.path.join(run, 'day.json'))); P = PLAN['days'][day['weekday']]
+    d = datetime.date.fromisoformat(day['date']); wk = d.isocalendar()[1]
+    tl = (TITLES_PM if day['slot'] == '6pm' else TITLES_AM)[wk % 4]
+    title = tl.format(day=day['day_hi'], deity=day['deity_hi'], mantra=day['mantra'], greet=day['greeting'])
+    if len(title) > 90: title = f"{day['day_hi']} {day['deity_hi']} दर्शन 🙏 {day['mantra']}"
+    title += ' #Shorts'
+    v = day['voice']
+    desc = '\n'.join([
+        f"आज {day['day_hi']} है, {day['deity_hi']} के दर्शन कीजिए 🙏",
+        v['n2']['text'],
+        f"{day['mantra']} ॥ (3 बार जाप)",
+        v['n3']['text'],
+        f"कमेंट में \"{day['comment_text']}\" लिखकर अपनी हाज़िरी लगाइए और अपने परिवार को भेजिए।",
+        "🙏 रोज़ दर्शन और मंत्र जाप के लिए Simply Devotional India को फ़ॉलो करें।", "",
+        ' '.join('#' + t for t in P['tags'] + ['bhakti', 'darshan', 'shorts']), "",
+        "चित्र: " + '; '.join(dict.fromkeys(im['credit'] for im in day['images'].values())) + '.',
+        "आवाज़ AI (Gemini TTS) से बनाई गई है। संगीत, घंटियाँ और मंदिर के दरवाज़े कोड से बनाए गए हैं।"])
+    tags = P['tags'] + ['bhakti', 'darshan', 'mantra jaap', 'Simply Devotional India', day['weekday']]
+    out = dict(title=title, description=desc, tags=tags, categoryId='22', privacyStatus='public')
+    json.dump(out, open(os.path.join(run, 'post.json'), 'w'), ensure_ascii=False, indent=1)
+    print(title); print(desc)
+
 def sh(args, **kw):
     print('+', ' '.join(args[:6]), '...' if len(args) > 6 else ''); subprocess.run(args, check=True, **kw)
 
@@ -99,12 +129,16 @@ def main():
     elif cmd == 'stills':
         ts = sys.argv[3:] or None; sh([sys.executable, os.path.join(ENGINE, 'comp.py'), 'stills'] + (ts or []), env=env)
     elif cmd == 'video': sh([sys.executable, os.path.join(ENGINE, 'comp.py'), 'video', os.path.join(run, 'out', 'short.mp4')], env=env)
+    elif cmd == 'post': post(run)
+    elif cmd == 'all':
+        for c in ('prepare', 'mix', 'stills', 'video', 'post', 'check'):
+            sh([sys.executable, __file__, c, run])
     elif cmd == 'check':
         mp4 = os.path.join(run, 'out', 'short.mp4'); day = json.load(open(os.path.join(run, 'day.json')))
-        pr = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,width,height:format=duration', '-of', 'json', mp4],
-                            capture_output=True, text=True)
-        info = json.loads(pr.stdout); vs = [s for s in info['streams'] if s['codec_type'] == 'video'][0]
-        has_a = any(s['codec_type'] == 'audio' for s in info['streams']); dur = float(info['format']['duration']); mb = os.path.getsize(mp4) / 1e6
+        err = subprocess.run([ffmpeg_bin(), '-hide_banner', '-i', mp4], capture_output=True, text=True).stderr
+        mm = re.search(r'Duration: (\d+):(\d+):([\d.]+)', err); dur = int(mm.group(1)) * 3600 + int(mm.group(2)) * 60 + float(mm.group(3))
+        wh = re.search(r'Video:.*?(\d{3,4})x(\d{3,4})', err); vs = {'width': int(wh.group(1)), 'height': int(wh.group(2))}
+        has_a = 'Audio:' in err; mb = os.path.getsize(mp4) / 1e6
         ok = vs['width'] == 1080 and vs['height'] == 1920 and has_a and 20 < dur <= 59.5 and mb < 60
         print(f'{"PASS" if ok else "FAIL"}: {vs["width"]}x{vs["height"]}, {dur:.1f}s, audio {has_a}, {mb:.1f} MB')
         sys.exit(0 if ok else 1)
