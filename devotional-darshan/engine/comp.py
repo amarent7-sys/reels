@@ -378,7 +378,7 @@ if __name__ == '__main__':
         from multiprocessing import Pool
         out = sys.argv[2]; n = int(DUR * FPS)
         ff = subprocess.Popen([FFMPEG, '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                               '-i', os.path.join(RUN, 'out', 'mix_ln.wav'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p',
+                               '-i', os.path.join(RUN, 'out', 'mix_ln.wav'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-maxrate', '4500k', '-bufsize', '9M', '-pix_fmt', 'yuv420p',
                                '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
         with Pool(int(os.environ.get('NP', '4'))) as pool:
             for i, fr in enumerate(pool.imap(frame, range(n), chunksize=6)):
