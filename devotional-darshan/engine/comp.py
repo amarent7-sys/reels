@@ -184,7 +184,6 @@ def draw_caption(base, t, y=CAP_Y):
             for im in imgs:
                 paste_c(base, im, x + im.width * sc / 2, y, sc); x += (im.width + gap) * sc
             return
-MW = C['mantra']
 def draw_mantra(base, t):
     for k, (a, b) in enumerate(REPS):
         if a - 0.5 <= t < b + 0.7:
