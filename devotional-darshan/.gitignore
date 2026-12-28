@@ -1,0 +1,4 @@
+runs/*/out/mix.wav
+runs/*/out/mix_ln.wav
+runs/*/stills/s_*.jpg
+__pycache__/

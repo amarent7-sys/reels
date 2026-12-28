@@ -1,0 +1,638 @@
+{
+ "series": "Simply Devotional India daily darshan",
+ "channel": "Simply Devotional India",
+ "days": {
+  "monday": {
+   "day_hi": "सोमवार",
+   "deity_hi": "महादेव",
+   "greeting": "हर हर महादेव",
+   "comment_text": "हर हर महादेव",
+   "mantra": "ॐ नमः शिवाय",
+   "sa_hz": 130.81,
+   "accent": [
+    120,
+    200,
+    255
+   ],
+   "glow": [
+    190,
+    215,
+    255
+   ],
+   "bg_in": [
+    40,
+    60,
+    110
+   ],
+   "bg_out": [
+    6,
+    8,
+    20
+   ],
+   "images": {
+    "hero": {
+     "file": "mon_hero.jpg",
+     "focus": [
+      0.5,
+      0.28
+     ],
+     "credit": "\"Shankar\", Ravi Varma Press, c.1910s (public domain, Wikimedia Commons)"
+    },
+    "alt": {
+     "file": "mon_alt.jpg",
+     "focus": [
+      0.45,
+      0.4
+     ],
+     "credit": "Shiva and Parvati seated on a terrace, c.1800, British Museum (public domain, Wikimedia Commons)"
+    }
+   },
+   "lines": {
+    "n1": "आज सोमवार है। रुकिए... महादेव के दर्शन कीजिए।",
+    "n2": "कैलाश के स्वामी, माता पार्वती के साथ, भोलेनाथ, महादेव।",
+    "n3": "महादेव आपके सारे कष्ट हर लें, और घर में शांति बनाए रखें।",
+    "n4": "हर हर महादेव लिखकर अपनी हाज़िरी लगाइए, और इसे अपने परिवार को भेजिए।"
+   },
+   "tags": [
+    "harharmahadev",
+    "omnamahshivaya",
+    "somvar",
+    "mahadev",
+    "bholenath"
+   ],
+   "mantra_words": [
+    [
+     "ॐ",
+     0.26,
+     1.75
+    ],
+    [
+     "नमः",
+     1.75,
+     2.6
+    ],
+    [
+     "शिवाय",
+     2.6,
+     3.7
+    ]
+   ]
+  },
+  "tuesday": {
+   "day_hi": "मंगलवार",
+   "deity_hi": "बजरंगबली",
+   "greeting": "जय बजरंगबली",
+   "comment_text": "जय बजरंगबली",
+   "mantra": "ॐ हं हनुमते नमः",
+   "sa_hz": 146.83,
+   "accent": [
+    255,
+    150,
+    40
+   ],
+   "glow": [
+    255,
+    170,
+    90
+   ],
+   "bg_in": [
+    120,
+    40,
+    6
+   ],
+   "bg_out": [
+    18,
+    5,
+    3
+   ],
+   "images": {
+    "hero": {
+     "file": "tue_hero.jpg",
+     "focus": [
+      0.45,
+      0.2
+     ],
+     "credit": "Hanuman fetches the herb-bearing mountain, Ravi Varma Press, 1910s (public domain, Wikimedia Commons)"
+    },
+    "alt": {
+     "file": "tue_alt.jpg",
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "credit": "Hanuman lifts the hill, old print (public domain, Wikimedia Commons)"
+    }
+   },
+   "lines": {
+    "n1": "आज मंगलवार है। रुकिए... बजरंगबली के दर्शन कीजिए।",
+    "n2": "राम भक्त, संकट मोचन, पवनपुत्र हनुमान।",
+    "n3": "बजरंगबली आपके हर संकट को दूर करें, और आपको बल और साहस दें।",
+    "n4": "जय बजरंगबली लिखकर अपनी हाज़िरी लगाइए, और इसे अपने परिवार को भेजिए।"
+   },
+   "tags": [
+    "jaibajrangbali",
+    "hanumanji",
+    "mangalwar",
+    "sankatmochan",
+    "hanumanmantra"
+   ],
+   "mantra_words": [
+    [
+     "ॐ",
+     0.24,
+     2.2
+    ],
+    [
+     "हं",
+     2.3,
+     4.45
+    ],
+    [
+     "हनुमते",
+     4.6,
+     6.4
+    ],
+    [
+     "नमः",
+     6.4,
+     8.0
+    ]
+   ]
+  },
+  "wednesday": {
+   "day_hi": "बुधवार",
+   "deity_hi": "गणपति बप्पा",
+   "greeting": "गणपति बप्पा मोरया",
+   "comment_text": "गणपति बप्पा मोरया",
+   "mantra": "ॐ गं गणपतये नमः",
+   "sa_hz": 138.59,
+   "accent": [
+    255,
+    190,
+    50
+   ],
+   "glow": [
+    255,
+    200,
+    120
+   ],
+   "bg_in": [
+    120,
+    30,
+    30
+   ],
+   "bg_out": [
+    20,
+    4,
+    6
+   ],
+   "images": {
+    "hero": {
+     "file": "wed_hero.jpg",
+     "focus": [
+      0.5,
+      0.42
+     ],
+     "credit": "Ganapati Bappa idol (CC0, Wikimedia Commons)"
+    },
+    "alt": {
+     "file": "wed_alt.jpg",
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "credit": "\"Sri Mangalmurthy\", Ravi Varma Press (public domain, Wikimedia Commons)"
+    }
+   },
+   "lines": {
+    "n1": "आज बुधवार है। रुकिए... गणपति बप्पा के दर्शन कीजिए।",
+    "n2": "विघ्नहर्ता, रिद्धि सिद्धि के दाता, प्रथम पूज्य, श्री गणेश।",
+    "n3": "गणपति बप्पा आपके हर काम के विघ्न दूर करें।",
+    "n4": "गणपति बप्पा मोरया लिखकर अपनी हाज़िरी लगाइए, और इसे अपने परिवार को भेजिए।"
+   },
+   "tags": [
+    "ganpatibappamorya",
+    "ganeshji",
+    "budhwar",
+    "ganeshmantra",
+    "vighnaharta"
+   ],
+   "mantra_words": [
+    [
+     "ॐ",
+     0.28,
+     1.25
+    ],
+    [
+     "गं",
+     1.3,
+     2.35
+    ],
+    [
+     "गणपतये",
+     2.4,
+     3.5
+    ],
+    [
+     "नमः",
+     3.5,
+     4.2
+    ]
+   ]
+  },
+  "thursday": {
+   "day_hi": "गुरुवार",
+   "deity_hi": "श्री हरि",
+   "greeting": "जय श्री हरि",
+   "comment_text": "जय श्री हरि",
+   "mantra": "ॐ नमो भगवते वासुदेवाय",
+   "sa_hz": 146.83,
+   "accent": [
+    255,
+    200,
+    70
+   ],
+   "glow": [
+    255,
+    190,
+    90
+   ],
+   "bg_in": [
+    110,
+    60,
+    8
+   ],
+   "bg_out": [
+    16,
+    6,
+    4
+   ],
+   "images": {
+    "hero": {
+     "file": "thu_hero.jpg",
+     "focus": [
+      0.5,
+      0.24
+     ],
+     "credit": "Garuda Vahan Vishnu, Ravi Varma studio, c.1910 (public domain, Wikimedia Commons)"
+    },
+    "alt": {
+     "file": "thu_alt.jpg",
+     "focus": [
+      0.3,
+      0.55
+     ],
+     "credit": "Vishnu, Laxmi and Serpent Anant, Ravi Varma Press (public domain, Wikimedia Commons)"
+    }
+   },
+   "lines": {
+    "n1": "आज गुरुवार है। रुकिए... श्री हरि के दर्शन कीजिए।",
+    "n2": "गरुड़ पर विराजमान, लक्ष्मी और भूदेवी के साथ, जगत के पालनहार, भगवान विष्णु।",
+    "n3": "श्री हरि आपके घर में सुख, शांति और समृद्धि बनाए रखें।",
+    "n4": "जय श्री हरि लिखकर अपनी हाज़िरी लगाइए, और इसे अपने परिवार को भेजिए।"
+   },
+   "mantra_words": [
+    [
+     "ॐ",
+     0.26,
+     1.01
+    ],
+    [
+     "नमो",
+     1.01,
+     1.86
+    ],
+    [
+     "भगवते",
+     1.86,
+     3.06
+    ],
+    [
+     "वासुदेवाय",
+     3.06,
+     6.76
+    ]
+   ],
+   "tags": [
+    "jaishrihari",
+    "vishnu",
+    "guruvar",
+    "omnamobhagavatevasudevaya",
+    "narayan"
+   ]
+  },
+  "friday": {
+   "day_hi": "शुक्रवार",
+   "deity_hi": "माँ लक्ष्मी",
+   "greeting": "जय माँ लक्ष्मी",
+   "comment_text": "जय माँ लक्ष्मी",
+   "mantra": "ॐ श्रीं महालक्ष्म्यै नमः",
+   "sa_hz": 138.59,
+   "accent": [
+    255,
+    196,
+    70
+   ],
+   "glow": [
+    255,
+    170,
+    110
+   ],
+   "bg_in": [
+    120,
+    40,
+    50
+   ],
+   "bg_out": [
+    20,
+    5,
+    8
+   ],
+   "images": {
+    "hero": {
+     "file": "fri_hero.jpg",
+     "focus": [
+      0.5,
+      0.22
+     ],
+     "credit": "Goddess Lakshmi, Raja Ravi Varma, 1896 (public domain, Wikimedia Commons)"
+    },
+    "alt": {
+     "file": "fri_alt.jpg",
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "credit": "Lakshmi, Raja Ravi Varma, 1930s print (public domain, Wikimedia Commons)"
+    }
+   },
+   "lines": {
+    "n1": "आज शुक्रवार है। रुकिए... माँ लक्ष्मी के दर्शन कीजिए।",
+    "n2": "कमल पर विराजमान, धन और सौभाग्य की देवी, माँ महालक्ष्मी।",
+    "n3": "माँ लक्ष्मी आपके घर में सुख, समृद्धि और बरकत बनाए रखें।",
+    "n4": "जय माँ लक्ष्मी लिखकर अपनी हाज़िरी लगाइए, और इसे अपने परिवार को भेजिए।"
+   },
+   "mantra_words": [
+    [
+     "ॐ",
+     0.26,
+     1.54
+    ],
+    [
+     "श्रीं",
+     1.54,
+     3.12
+    ],
+    [
+     "महालक्ष्म्यै",
+     3.94,
+     5.64
+    ],
+    [
+     "नमः",
+     6.04,
+     7.3
+    ]
+   ],
+   "tags": [
+    "jaimaalakshmi",
+    "lakshmimantra",
+    "shukravar",
+    "mahalakshmi",
+    "laxmi"
+   ]
+  },
+  "saturday": {
+   "day_hi": "शनिवार",
+   "deity_hi": "शनिदेव",
+   "greeting": "जय शनिदेव",
+   "comment_text": "जय शनिदेव",
+   "mantra": "ॐ शं शनैश्चराय नमः",
+   "sa_hz": 123.47,
+   "accent": [
+    150,
+    190,
+    255
+   ],
+   "glow": [
+    255,
+    200,
+    120
+   ],
+   "bg_in": [
+    30,
+    40,
+    90
+   ],
+   "bg_out": [
+    4,
+    5,
+    16
+   ],
+   "images": {
+    "hero": {
+     "file": "sat_hero.jpg",
+     "focus": [
+      0.63,
+      0.27
+     ],
+     "credit": "Shani Deva, Raja Ravi Varma (public domain, Wikimedia Commons)"
+    }
+   },
+   "lines": {
+    "n1": "आज शनिवार है। रुकिए... शनिदेव के दर्शन कीजिए।",
+    "n2": "न्याय के देवता, सूर्यपुत्र, शनिदेव।",
+    "n3": "शनिदेव आप पर अपनी कृपा बनाए रखें, और हर बाधा दूर करें।",
+    "n4": "जय शनिदेव लिखकर अपनी हाज़िरी लगाइए, और इसे अपने परिवार को भेजिए।"
+   },
+   "mantra_words": [
+    [
+     "ॐ",
+     0.3,
+     2.7
+    ],
+    [
+     "शं",
+     2.85,
+     3.8
+    ],
+    [
+     "शनैश्चराय",
+     3.95,
+     5.6
+    ],
+    [
+     "नमः",
+     5.6,
+     7.0
+    ]
+   ],
+   "tags": [
+    "jaishanidev",
+    "shanidev",
+    "shanivar",
+    "shanimantra",
+    "nyaykedevta"
+   ]
+  },
+  "sunday": {
+   "day_hi": "रविवार",
+   "deity_hi": "सूर्यदेव",
+   "greeting": "जय सूर्यदेव",
+   "comment_text": "जय सूर्यदेव",
+   "mantra": "ॐ घृणि सूर्याय नमः",
+   "sa_hz": 146.83,
+   "accent": [
+    255,
+    180,
+    40
+   ],
+   "glow": [
+    255,
+    210,
+    120
+   ],
+   "bg_in": [
+    140,
+    70,
+    10
+   ],
+   "bg_out": [
+    22,
+    8,
+    3
+   ],
+   "images": {
+    "hero": {
+     "file": "sun_hero.jpg",
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "credit": "\"Surya Narayana\", Ravi Varma Press (public domain, Wikimedia Commons)"
+    },
+    "alt": {
+     "file": "sun_alt.jpg",
+     "focus": [
+      0.42,
+      0.25
+     ],
+     "credit": "Surya with 7 horses, photo by Bernard Spragg (CC0, Wikimedia Commons)"
+    }
+   },
+   "lines": {
+    "n1": "आज रविवार है। रुकिए... सूर्यदेव के दर्शन कीजिए।",
+    "n2": "सात घोड़ों के रथ पर सवार, जगत को प्रकाश देने वाले, सूर्यदेव।",
+    "n3": "सूर्यदेव आपके जीवन में तेज, ऊर्जा और सफलता भर दें।",
+    "n4": "जय सूर्यदेव लिखकर अपनी हाज़िरी लगाइए, और इसे अपने परिवार को भेजिए।"
+   },
+   "tags": [
+    "jaisuryadev",
+    "suryadev",
+    "ravivar",
+    "suryamantra",
+    "suryanarayan"
+   ],
+   "mantra_words": [
+    [
+     "ॐ",
+     0.25,
+     2.1
+    ],
+    [
+     "घृणि",
+     2.1,
+     2.85
+    ],
+    [
+     "सूर्याय",
+     2.85,
+     4.0
+    ],
+    [
+     "नमः",
+     4.0,
+     5.3
+    ]
+   ]
+  }
+ },
+ "n5": "रोज़ ऐसे ही दर्शन और मंत्र जाप के लिए, Simply Devotional India को फ़ॉलो कीजिए।",
+ "n5_words": [
+  [
+   "रोज़",
+   0.28,
+   0.7
+  ],
+  [
+   "ऐसे",
+   0.84,
+   1.07
+  ],
+  [
+   "ही",
+   1.07,
+   1.3
+  ],
+  [
+   "दर्शन",
+   1.46,
+   1.76
+  ],
+  [
+   "और",
+   1.76,
+   2.1
+  ],
+  [
+   "मंत्र",
+   2.1,
+   2.46
+  ],
+  [
+   "जाप",
+   2.46,
+   2.76
+  ],
+  [
+   "के",
+   2.76,
+   3.08
+  ],
+  [
+   "लिए,",
+   3.08,
+   3.38
+  ],
+  [
+   "Simply",
+   3.68,
+   4.24
+  ],
+  [
+   "Devotional",
+   4.4,
+   4.92
+  ],
+  [
+   "India",
+   5.14,
+   5.48
+  ],
+  [
+   "को",
+   5.48,
+   5.68
+  ],
+  [
+   "फ़ॉलो",
+   5.68,
+   6.06
+  ],
+  [
+   "कीजिए।",
+   6.06,
+   6.5
+  ]
+ ]
+}
