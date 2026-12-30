@@ -353,7 +353,9 @@ def frame(fi):
     if pa > 0.01: paste_c(base, PLAQUE, 540, 250, 1.0, pa)
     if t >= DUR - 2.4:
         a = ease((t - (DUR - 2.4)) / 0.4) * (1 - ease((t - (DUR - 0.5)) / 0.45))
-        im, _, _ = text_img(C['greeting'], 'Black.ttf', 150, gold=True, stroke=9)
+        gsz = 150
+        while gsz > 90 and F('Black.ttf', gsz).getbbox(C['greeting'], stroke_width=9)[2] > 940: gsz -= 6
+        im, _, _ = text_img(C['greeting'], 'Black.ttf', gsz, gold=True, stroke=9)
         paste_c(base, GLOW_DOOR, 540, 1180, 0.7, 0.5 * a); paste_c(base, im, 540, 1180, lerp(1.25, 1.0, back((t - (DUR - 2.4)) / 0.4)), a)
     out = np.asarray(base.convert('RGB')).astype(np.float32) * VIG
     fl = 0.0
