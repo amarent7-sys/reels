@@ -1,0 +1,17 @@
+V1 = [
+ ("hook",   "A factory giant just got hacked."),
+ ("news",   "Industrial automation firm Phoenix Contact announced a cyberattack on Monday."),
+ ("stolen", "The company confirmed that hackers stole data."),
+ ("unknown","But what was taken is still being assessed."),
+ ("ransom", "It says the attack pattern points to preparations for a ransomware attack."),
+ ("offline","To contain it, some I.T. systems were taken offline."),
+ ("nodata", "For now, there is no evidence that critical business data was obtained."),
+ ("products","The company has not confirmed that its industrial products were compromised."),
+ ("disrupt","Disruptions are expected through the end of the week."),
+ ("nogroup","No hacker group has claimed it, and how they got in is unclear."),
+ ("ripple", "Why it matters? Factories depend on suppliers, so one supplier breach can ripple outward."),
+ ("tip1",   "Stay safe. If a supplier changes its bank details, verify by phone first."),
+ ("tip2",   "And be wary of emails that mention this incident."),
+ ("ask",    "Is your supply chain ready?"),
+ ("sign",   "This is Ankit Jha. Stay tuned for more."),
+]
