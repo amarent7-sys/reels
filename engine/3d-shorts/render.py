@@ -10,7 +10,7 @@ def plan(v):
         out.append(dict(i=i,line=l[1],dur=dur,s0=pre+.05,s1=pre+len(x)/sr-.1,start=t,x=x));t+=dur
     return out,t
 def page(p):
-    b=p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]);g=b.new_page(viewport=dict(width=1080,height=1920));g.on('pageerror',lambda e:print('ERR',e));g.on('console',lambda m:m.type=='error' and print(m.text));g.goto('http://localhost:8123/page.html?s='+os.environ.get('SCENES','scenes4.js'));g.wait_for_function('window.ok',timeout=30000);return g
+    b=p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]);g=b.new_page(viewport=dict(width=1920,height=1920));g.on('pageerror',lambda e:print('ERR',e));g.on('console',lambda m:m.type=='error' and print(m.text));g.goto('http://localhost:8123/page.html?s='+os.environ.get('SCENES','scenes4.js')+'&fmt='+os.environ.get('FMT',''));g.wait_for_function('window.ok',timeout=30000);return g
 if __name__=='__main__':
   with P() as p:
     g=page(p)

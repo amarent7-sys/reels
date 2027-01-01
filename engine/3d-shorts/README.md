@@ -28,3 +28,6 @@ Old batches: law-1 clips are in legal3d-samples/<id>, law-2 too, ai-news in lega
 - The workbench is shared with other automations: functions with unique names, no global variables.
 - Flags: `court()` has an Indian flag on top; hide it (see `nf` in scenes3.js) for other countries.
 - No bar charts that imply data you do not have. Do not draw real people.
+
+## Horizontal format
+Set `FMT=wide` when running render.py for 1920x1080 (long YouTube videos). Without it, output stays 1080x1920. Scenes can read `fmt` from the page address to move objects (see scenes5.js).
