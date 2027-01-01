@@ -1,0 +1,10 @@
+node_modules/
+a/
+o/
+st/
+out/
+drive/
+__pycache__/
+*.log
+l?.txt
+package-lock.json

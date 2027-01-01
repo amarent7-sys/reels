@@ -1,0 +1,30 @@
+# 3D Shorts kit (Ankit's "Aapka Haq 3D" format)
+Vertical 1080x1920, 30 fps, 30 to 50 s, Hinglish voice, 3D cartoon characters on a round stage, word-highlighted captions, music. No paid video tools: three.js in headless Chromium, ffmpeg, Gemini voices. Made the 10 law Shorts, 5 AI news Shorts and 10 AI basics Shorts of Dec 2026.
+
+Two looks, one engine:
+- **Law** (Simply Legal India): bright backgrounds. Scripts without a `src` field. Last scene shows "legal advice नहीं".
+- **AI** (Simply AI India): dark tech backgrounds, robots and chips. Scripts with `brand` and `src`; `src` is the small source line in the last scene.
+
+## Files
+kit.js = characters and props. scenes.js (law 1-5), scenes2.js (law 6-10), scenes3.js (AI news; also exports robot, chip, brain, rack, hacker, shield), scenes4.js (AI basics). Each file adds to one table `A[id]` and imports the one before. scripts/*.json = scripts. page.html draws a frame. render.py, sound.py (voice + music + effects), finish.sh (join, loudness, Drive version), clips.sh, voice_workbench.py.
+
+## Make a new batch (up to 10 videos)
+1. **Script**: scripts/<batch>.json = `[{"id":"1-topic-name","voice":"Kore","brand":"Simply AI India","src":"Source: ...","lines":[["spoken","caption"], ...]}]`. Each id starts with a different digit (1-9, then 0 for the tenth). 6 or 7 lines: hook question, short story with a name, the rule, what to do, caution, teaser "अगला video: ... को follow करें।". Spoken text has numbers as Hindi words; caption text has digits. English words stay in Latin letters. The two must otherwise match.
+2. **Scenes**: new scenes<N>.js that imports from the last one, adds `A['<id>']=[...]`, one function per line: `(G,w)=>{ build objects, G.add(...); return t=>{ animate } }`. `w('word')` is the time that word of the caption is spoken. Visible area about x -1.9..1.9, y 0..3.6. Last scene: `end(()=>upd(object,scale,y),'teaser')`. Import path to export: `export {A}`.
+3. **Push** the scripts file, then record voices with voice_workbench.py and commit them.
+4. Copy this folder to a work folder and there: `bash setup.sh`; `export REPO=<repo> SC=scripts/<batch>.json SCENES=scenes<N>.js`; `bash clips.sh $SC legal3d-samples/<batch>`.
+5. **Look first**: `python3 render.py still` (all) or `still 10 23` (video 1 line 0, video 2 line 3) writes st/*.jpg, two per scene. Tile and check every one before the render.
+6. **Render**: two workers in the background, e.g. `python3 render.py 1 2 3` and `REV=1 python3 render.py 5 4 3`. About 3 minutes a video on 2 cores. Scenes already in o/ are skipped, so delete a scene's file to redo it.
+7. `python3 sound.py`, then `bash finish.sh $SC "1 2 3 4 5"` -> out/ (full quality) and drive/ (about 6.4 MB).
+8. Copy out/ to videos/<batch>/ here, commit, push. Upload drive/ files with the Google Drive connector's create_file (base64Content = `sha256:<hash>:<path>`; limit about 7 MB).
+
+Old batches: law-1 clips are in legal3d-samples/<id>, law-2 too, ai-news in legal3d-samples/ai, ai-basics in legal3d-samples/ai-basics.
+
+## Lessons
+- **Never use gemini-3.8-flash-lite-tts**: Hindi words come out wrong (Ankit, 29 Dec 2026). Use gemini-3.1-flash-tts-preview. Leave gemini-2.5-flash-preview-tts for his daily automations.
+- Send only the line as the prompt. With style instructions the newer models read the instructions aloud.
+- 100 requests a day and 10 a minute per model, reset 1:30 PM IST; 10 videos need 60 to 70. Both accounts run out together.
+- Short lines only: long audio is over the tool's response limit.
+- The workbench is shared with other automations: functions with unique names, no global variables.
+- Flags: `court()` has an Indian flag on top; hide it (see `nf` in scenes3.js) for other countries.
+- No bar charts that imply data you do not have. Do not draw real people.
