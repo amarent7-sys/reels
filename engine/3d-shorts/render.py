@@ -2,6 +2,8 @@ import json,sys,os,base64,subprocess,time
 import numpy as np,soundfile as sf
 from playwright.sync_api import sync_playwright as P
 V=json.load(open(os.environ['SC']));GAP=.22;FPS=30
+def me(v,s):
+    l=v['lines'][s['i']];return dict(brand=v['brand'],src=v['src'],chap=l[2] if len(l)>2 else '',tag=l[3] if len(l)>3 else '') if 'src' in v else None
 def plan(v):
     out=[];t=0
     for i,l in enumerate(v['lines']):
@@ -21,7 +23,7 @@ if __name__=='__main__':
             for s in pl:
                 if len(sys.argv)>2 and f"{v['id'][0]}{s['i']}" not in sys.argv[2:]:continue
                 try:
-                    g.evaluate('a=>{load(...a)}',[v['id'],s['i'],s['line'],s['dur'],s['s0'],s['s1'],dict(brand=v['brand'],src=v['src']) if 'src' in v else None])
+                    g.evaluate('a=>{load(...a)}',[v['id'],s['i'],s['line'],s['dur'],s['s0'],s['s1'],me(v,s)])
                     for k,f in enumerate((.45,.86)):
                         t0=time.time();d=g.evaluate('a=>frame(...a)',[s['dur']*f,s['start']+s['dur']*f,T]);open(f"st/{v['id'][0]}{s['i']}{k}.jpg",'wb').write(base64.b64decode(d))
                 except Exception as e:print('FAIL',v['id'],s['i'],str(e)[:300])
@@ -30,10 +32,12 @@ if __name__=='__main__':
         for n in sys.argv[1:]:
             v=[v for v in V if v['id'][0]==n][0];pl,T=plan(v);os.makedirs('o',exist_ok=True)
             if os.environ.get('REV'):pl=pl[::-1]
+            W=os.environ.get('PART')
+            if W:a,b=map(int,W.split('/'));pl=[s for s in pl if s['i']%b==a]
             for s in pl:
                 f=f"o/{n}{s['i']}.mp4"
                 if os.path.exists(f):continue
-                g.evaluate('a=>{load(...a)}',[v['id'],s['i'],s['line'],s['dur'],s['s0'],s['s1'],dict(brand=v['brand'],src=v['src']) if 'src' in v else None])
+                g.evaluate('a=>{load(...a)}',[v['id'],s['i'],s['line'],s['dur'],s['s0'],s['s1'],me(v,s)])
                 q=subprocess.Popen(f"ffmpeg -y -loglevel error -f image2pipe -c:v mjpeg -framerate 30 -i - -c:v libx264 -crf 19 -preset veryfast -pix_fmt yuv420p -r 30 o/tmp{n}_{os.getpid()}.mp4".split(),stdin=subprocess.PIPE)
                 for k in range(round(s['dur']*FPS)):
                     t=k/FPS;q.stdin.write(base64.b64decode(g.evaluate('a=>frame(...a)',[t,s['start']+t,T])))

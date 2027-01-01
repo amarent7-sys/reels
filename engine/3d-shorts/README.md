@@ -31,3 +31,6 @@ Old batches: law-1 clips are in legal3d-samples/<id>, law-2 too, ai-news in lega
 
 ## Horizontal format
 Set `FMT=wide` when running render.py for 1920x1080 (long YouTube videos). Without it, output stays 1080x1920. Scenes can read `fmt` from the page address to move objects (see scenes5.js).
+
+## Long YouTube video (6-7 min)
+Example: `scripts/ai-2027.json` + `scenes6.js`, `FMT=wide`. Each script line may carry a third and fourth value: chapter label (top right) and source (bottom right). Scenes are lists of `[object, [x,y,z,turn,size], time or spoken word, motion]` through `sc()`. Split rendering over workers with `PART=0/4` ... `PART=3/4`. Kit buildings carry an Indian flag: wrap with `nf()` for other countries.

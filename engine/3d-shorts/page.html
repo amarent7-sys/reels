@@ -31,7 +31,9 @@ window.frame=(t,gt,TT)=>{const p=pal();
  const all=ch.filter(x=>t>=x.t-.03).at(-1)||ch[0];lines.forEach((l,i)=>{const tw=l.reduce((a,x)=>a+x.m,0)+sp*(l.length-1);let x=-tw/2;const y=(i-(lines.length-1)/2)*Y.lh;for(const q of l){o.textAlign='left';o.lineWidth=22;o.strokeStyle='#0b1030';o.strokeText(q.x,x,y);x+=q.m+sp}x=-tw/2;for(const q of l){o.fillStyle=q.t===all.t?'#ffd21f':'#fff';o.fillText(q.x,x,y);x+=q.m+sp}});o.restore();
  // progress
  o.fillStyle='rgba(255,255,255,.3)';o.fillRect(0,0,W,12);o.fillStyle='#ffd21f';o.fillRect(0,0,W*gt/TT,12);
- if(L.includes('अगला video')){o.textAlign='center';o.font='800 30px Baloo';o.fillStyle='rgba(255,255,255,.92)';o.fillText(ME.src||'सामान्य कानूनी जानकारी, legal advice नहीं',CX,Y.src)}
+ if((L.includes('अगला video')||ME.chap&&L.includes('subscribe'))){o.textAlign='center';o.font='800 30px Baloo';o.fillStyle='rgba(255,255,255,.92)';o.fillText(ME.src||'सामान्य कानूनी जानकारी, legal advice नहीं',CX,Y.src)}
+ if(ME.chap){o.font='800 34px Baloo';const m=o.measureText(ME.chap).width+60;o.fillStyle='rgba(255,255,255,.92)';o.beginPath();o.roundRect(W-50-m,Y.pill,m,66,33);o.fill();o.textAlign='center';o.fillStyle='#16203a';o.fillText(ME.chap,W-50-m/2,Y.pill+36)}
+ if(ME.tag){o.textAlign='right';o.font='600 27px Baloo';o.fillStyle='rgba(255,255,255,.85)';const sm=o.measureText('Source: '+ME.tag).width;o.fillStyle='rgba(12,16,40,.78)';o.beginPath();o.roundRect(W-70-sm,H-52,sm+40,40,20);o.fill();o.fillStyle='#fff';o.fillText('Source: '+ME.tag,W-50,H-28)}
  // wipe
  const u=t/.28;if(u<1&&gt>.3){o.fillStyle='#ffd21f';const x=W*1.4*ss(0,1,u);o.beginPath();o.moveTo(x,0);o.lineTo(W+300,0);o.lineTo(W+300,H);o.lineTo(x-260,H);o.fill()}
  return o.canvas.toDataURL('image/jpeg',.92).slice(23)};
