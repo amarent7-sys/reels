@@ -45,3 +45,5 @@ Example: `scripts/dev-2027.json` + `scenes7.js` (New Year 2027: long video `1-` 
 
 ## Thumbnail
 `thumb.html` + `thumb.py` draw a 1920x1080 thumbnail (t.jpg) with the same characters; scale to 1280x720. Change the text in thumb.html.
+- When gemini-3.1-flash-tts has no daily room and Ankit allows the paid key, gemini-2.5-pro-preview-tts works (50/day). Re-record a whole part on it rather than mixing models inside a part. It returns no audio (finishReason OTHER) for very short Sanskrit lines: record a mantra as one take and split it at the pauses.
+- The Drive connector refuses files over about 7 MB. A 5-minute 1080p video goes in full to videos/ here; Drive gets a low-quality preview unless a bigger upload route exists.
