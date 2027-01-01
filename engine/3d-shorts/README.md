@@ -42,3 +42,6 @@ Example: `scripts/dev-2027.json` + `scenes7.js` (New Year 2027: long video `1-` 
 - scenes7.js props: diya/diyas, kalash (with sprouts), lotus, om, bell, temple, sun, moon, tulsi, thali, shankh, flute+feather, trishul, bow, flag, gada, modak, laddu, kite, gulal+puff, rakhi, mala, rangoli, petals, sparks, gudi, lingam, matki, wheel, soop, cane, water, hands, stars, orbit, chapter card, calendar dates. Symbols only, no deity figures.
 - Do not spin the sun (`slow`/`spin`): its rays are flat and vanish edge-on.
 - Record the reel's lines before the long video's: the daily limit (100 per model, shared by both keys) can end mid-batch.
+
+## Thumbnail
+`thumb.html` + `thumb.py` draw a 1920x1080 thumbnail (t.jpg) with the same characters; scale to 1280x720. Change the text in thumb.html.
