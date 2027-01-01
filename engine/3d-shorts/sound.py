@@ -23,7 +23,18 @@ for j,v in enumerate(V):
         x=resample_poly(s['x'],2,1);r=np.sqrt((x[np.abs(x)>.02]**2).mean());x=x*(.13/r);k=240;x[:k]*=np.linspace(0,1,k);x[-k:]*=np.linspace(1,0,k)
         add(vo,x,s['start']+.12,1);add(fx,popn,s['start']+.1,.16)
         if s['i']:add(fx,wh,s['start']-.12,.22)
-    bpm=[100,104,92,98,96][j%5];b=60/bpm;pr=PR[j%3];t=0;i=0
+    if v.get('look')=='dev':                      # devotional bed: tanpura-like drone, soft bells, Bhupali plucks, no drums
+        tt=np.arange(len(mu))/SR;sa=130.81
+        for fr,g in [(sa,1),(sa*1.5,.7),(sa*2,.8),(sa/2,.9)]:
+            mu+=g*.05*sum(np.sin(2*np.pi*fr*h*tt+h)*(1/h)*(1+.3*np.sin(2*np.pi*(.11+h*.013)*tt)) for h in range(1,7))
+        sc=[0,2,4,7,9,12,14,16];b=60/72;t=0;i=0
+        while t<T:
+            if i%16==0:
+                n=int(3.5*SR);x=np.arange(n)/SR;bl=sum(np.sin(2*np.pi*sa*4*r*x)*np.exp(-x*(1.2+r)) for r in (1,2.76,5.4))*.5;add(mu,bl,t,.22)
+            if i%2==0 and rng.random()<.8:add(mu,pluck(48+sc[int(rng.integers(0,8))]+12,1.2),t,.12)
+            t+=b/2;i+=1
+        t=T
+    bpm=[100,104,92,98,96][j%5];b=60/bpm;pr=PR[j%3];t=0 if v.get('look')!='dev' else T;i=0
     while t<T:
         c=pr[(i//8)%4]
         if i%2==0:add(mu,kick,t,.5 if i%4==0 else .28)

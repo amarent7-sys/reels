@@ -34,3 +34,11 @@ Set `FMT=wide` when running render.py for 1920x1080 (long YouTube videos). Witho
 
 ## Long YouTube video (6-7 min)
 Example: `scripts/ai-2027.json` + `scenes6.js`, `FMT=wide`. Each script line may carry a third and fourth value: chapter label (top right) and source (bottom right). Scenes are lists of `[object, [x,y,z,turn,size], time or spoken word, motion]` through `sc()`. Split rendering over workers with `PART=0/4` ... `PART=3/4`. Kit buildings carry an Indian flag: wrap with `nf()` for other countries.
+
+## Devotional look (Simply Devotional India)
+Example: `scripts/dev-2027.json` + `scenes7.js` (New Year 2027: long video `1-` with `FMT=wide`, reel `2-` vertical).
+- Script keys: `"look":"dev"` gives warm saffron/gold backgrounds (PAL3 in page.html) and a drum-free music bed in sound.py (drone, bells, Bhupali plucks). `src` is shown small on the line that has "follow करें".
+- `"vo":{"60":"Charon"}` sets another voice for single lines (Charon for mantras); voice_workbench.py reads it.
+- scenes7.js props: diya/diyas, kalash (with sprouts), lotus, om, bell, temple, sun, moon, tulsi, thali, shankh, flute+feather, trishul, bow, flag, gada, modak, laddu, kite, gulal+puff, rakhi, mala, rangoli, petals, sparks, gudi, lingam, matki, wheel, soop, cane, water, hands, stars, orbit, chapter card, calendar dates. Symbols only, no deity figures.
+- Do not spin the sun (`slow`/`spin`): its rays are flat and vanish edge-on.
+- Record the reel's lines before the long video's: the daily limit (100 per model, shared by both keys) can end mid-batch.

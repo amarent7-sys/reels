@@ -3,7 +3,7 @@ import numpy as np,soundfile as sf
 from playwright.sync_api import sync_playwright as P
 V=json.load(open(os.environ['SC']));GAP=.22;FPS=30
 def me(v,s):
-    l=v['lines'][s['i']];return dict(brand=v['brand'],src=v['src'],chap=l[2] if len(l)>2 else '',tag=l[3] if len(l)>3 else '') if 'src' in v else None
+    l=v['lines'][s['i']];return dict(brand=v['brand'],src=v['src'],look=v.get('look',''),chap=l[2] if len(l)>2 else '',tag=l[3] if len(l)>3 else '') if 'src' in v else None
 def plan(v):
     out=[];t=0
     for i,l in enumerate(v['lines']):

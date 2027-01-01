@@ -16,7 +16,7 @@ def shorts3d_record(batch,model="gemini-3.1-flash-tts-preview",account="gemini_t
     V=shorts3d_load(batch);P=f"/mnt/files/shorts3d/{batch}";os.makedirs(P,exist_ok=True);f=lambda v,i:f"{P}/{v['id']}_{i}.wav"
     def one(a):
         v,i=a
-        r,e=run_composio_tool("GEMINI_GENERATE_CONTENT",{"model":model,"voice_name":v["voice"],"prompt":v["lines"][i][0]},account=account)
+        r,e=run_composio_tool("GEMINI_GENERATE_CONTENT",{"model":model,"voice_name":v.get("vo",{}).get(str(i),v["voice"]),"prompt":v["lines"][i][0]},account=account)
         d=(r or {}).get("data",{}) or {}
         if not d.get("audio_data"):
             s=str(e);k=s.find("Quota exceeded");return s[k:k+200] if k>0 else s[:200]
