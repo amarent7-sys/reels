@@ -28,6 +28,12 @@ try:
     for f in "Display Black Bold Semi Caption Mono".split(): get(RAW + f"legal/kit/fonts-hi/{f}.ttf", f"fonts/{f}.ttf")
     for f in ("scripts.py", "scenes.py"): urllib.request.urlretrieve(RAW + src + "/" + f, f)
     get(REL + "kokoro-v1.0.int8.onnx", "kokoro.onnx"); get(REL + "voices-v1.0.bin", "voices.bin")
+    # the workbench has about 1 GB RAM: no memory arena, one thread
+    t = open("tts.py").read().replace('k = Kokoro("kokoro.onnx", "voices.bin")', """import onnxruntime as _o
+_s = _o.SessionOptions(); _s.enable_cpu_mem_arena = False; _s.enable_mem_pattern = False; _s.intra_op_num_threads = 1; _s.inter_op_num_threads = 1
+_s.graph_optimization_level = _o.GraphOptimizationLevel.ORT_ENABLE_BASIC
+k = Kokoro.from_session(_o.InferenceSession("kokoro.onnx", _s, providers=["CPUExecutionProvider"]), "voices.bin")""")
+    open("tts.py", "w").write(t)
     st("RUNNING:voice"); run([sys.executable, "tts.py"], env)
     d = json.load(open("v1_segs.json"))["duration"]
     if d > (178 if weekly else 59): raise SystemExit(f"too long: {d:.1f} s, shorten scripts.py")
