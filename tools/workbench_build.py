@@ -18,6 +18,9 @@ def get(u, p):
 def run(c, env=None): subprocess.run(c, check=True, env=env)
 try:
     st("RUNNING:setup")
+    # the voice model peaks near 1.4 GB, the sandbox has 1 GB: add a swap file once
+    if "/swapf" not in open("/proc/swaps").read():
+        subprocess.run("(fallocate -l 2G /swapf || dd if=/dev/zero of=/swapf bs=1M count=2048) && chmod 600 /swapf && mkswap /swapf && swapon /swapf", shell=True)
     run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "kokoro-onnx", "soundfile", "imageio-ffmpeg", "pillow", "numpy"])
     import imageio_ffmpeg
     os.makedirs("bin", exist_ok=True)
