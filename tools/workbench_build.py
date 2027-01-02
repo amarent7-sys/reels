@@ -45,6 +45,11 @@ k = Kokoro.from_session(_o.InferenceSession("kokoro.onnx", _s, providers=["CPUEx
     st("RUNNING:finish")
     run(["bin/ffmpeg", "-y", "-loglevel", "error", "-i", "full.mp4", "-frames:v", "1", "-q:v", "2", "cover.jpg"])
     shutil.copy("full.mp4", "out.mp4")
+    # small.mp4: archive copy under the 4.7 MB request limit of the Composio GitHub tools
+    vb = max(60, int(3.15e6 * 8 / d / 1000 - 72)); vf = ["-vf", "scale=540:-2"] if weekly else []
+    b = ["bin/ffmpeg", "-y", "-loglevel", "error", "-i", "out.mp4", *vf, "-c:v", "libx264", "-preset", "veryfast", "-b:v", f"{vb}k"]
+    run(b + ["-pass", "1", "-an", "-f", "null", "/dev/null"])
+    run(b + ["-pass", "2", "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", "small.mp4"])
     st(f"DONE {d:.1f}s {os.path.getsize('out.mp4')} bytes")
 except BaseException as e:
     traceback.print_exc(); st("FAILED:" + str(e)[:400])
